@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="assets/css/output.css">
   </head>
   <body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
-    <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-[#E4E7E2]">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md border-b border-[#E4E7E2]/70">
       <div class="h-[72px] max-w-[1440px] mx-auto px-margin flex items-center justify-between">
         <div class="flex items-center gap-space-sm">
           <a class="flex items-center" href="index.html">
@@ -26,6 +26,9 @@
           <a class="h-[72px] inline-flex items-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors border-b-2 border-transparent" href="portofolio.html">Portofolio</a>
           <a aria-current="page" class="h-[72px] inline-flex items-center transition-colors border-b-2 border-secondary-container text-primary font-bold" href="kontak.html">Kontak</a>
         </nav>
+        <div class="flex items-center">
+          <a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-secondary-container hover:bg-secondary-fixed-dim text-primary-container font-label-md text-label-md font-bold uppercase rounded-lg shadow-[0px_3px_0px_#C9A100] transition-all transform hover:-translate-y-0.5" href="kontak.html">Hubungi Kami</a>
+        </div>
       </div>
     </header>
     <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
@@ -134,6 +137,25 @@
                   Kirim Pesan
                 </button>
               </form>
+            </div>
+          </div>
+        </section>
+        <!-- LOKASI: PETA HEAD OFFICE (FULL-WIDTH) -->
+        <section class="w-full bg-surface-container-lowest border-t border-outline-variant/40">
+          <div class="max-w-[1440px] w-full mx-auto px-margin pt-space-2xl pb-space-lg flex flex-col md:flex-row md:items-end md:justify-between gap-space-md">
+            <div>
+              <span class="font-category-eyebrow text-category-eyebrow text-primary font-bold uppercase tracking-widest block mb-space-xs">Lokasi Kami</span>
+              <h2 class="font-headline-lg text-headline-lg text-primary font-bold">Kunjungi Kami</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-space-sm max-w-xl">Graha Mangatur II, Jl. Kapten Maulana Lubis No. 9, Medan, Sumatera Utara.</p>
+            </div>
+            <a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm ring-2 ring-primary-container text-primary-container hover:bg-secondary-container/20 font-label-md text-label-md font-bold uppercase rounded-lg transition-colors w-fit" href="https://maps.app.goo.gl/FrU1kbRVRHXLkge66" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+              Buka di Google Maps
+            </a>
+          </div>
+          <div class="max-w-[1440px] w-full mx-auto px-margin pb-space-2xl">
+            <div class="w-full h-[320px] md:h-[440px] bg-surface-container rounded-xl overflow-hidden border border-outline-variant/40 shadow-sm">
+              <iframe class="block w-full h-full border-0" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s3.589290,98.672182!6i17" title="Peta lokasi Head Office PT. Durio Indigo di Medan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
           </div>
         </section>
