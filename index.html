@@ -271,101 +271,102 @@
                   <a class="inline-flex items-center justify-center px-space-xl py-space-sm bg-[#4E8F66] hover:bg-[#42795A] text-white font-label-md text-label-md font-bold uppercase rounded-lg shadow-lg transition-all" href="portofolio.html">Lihat Semua Produk</a>
                 </div>
               </div>
-              <!-- Right: Realistic Clean Multi-Monitor Screen Display of SIP Interface -->
-              <div class="lg:col-span-6 relative flex items-center justify-center">
-                <div class="relative w-full max-w-[560px] aspect-[16/11]">
-                  <!-- Monitor 1 (Back, Offset Screen) -->
-                  <div class="absolute -top-4 -right-4 w-4/5 h-4/5 bg-[#333A6E] rounded-lg shadow-2xl p-3 flex flex-col justify-between opacity-70">
-                    <div class="flex items-center gap-2 pb-2 border-b border-white/10">
-                      <div class="w-2.5 h-2.5 rounded-pill bg-red-500/80"></div>
-                      <div class="w-2.5 h-2.5 rounded-pill bg-yellow-500/80"></div>
-                      <div class="w-2.5 h-2.5 rounded-pill bg-green-500/80"></div>
-                      <span class="text-[10px] font-bold text-white/50 ml-2">SIP PMKS - Mill Control Monitor</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 my-auto">
-                      <div class="h-16 bg-white/5 rounded-xs p-2 flex flex-col justify-between">
-                        <div class="w-8 h-2 bg-white/20 rounded-xs"></div>
-                        <div class="w-full h-1 bg-[#4E8F66] rounded-xs"></div>
-                      </div>
-                      <div class="h-16 bg-white/5 rounded-xs p-2 flex flex-col justify-between">
-                        <div class="w-8 h-2 bg-white/20 rounded-xs"></div>
-                        <div class="w-full h-1 bg-[#7CC4E6] rounded-xs"></div>
-                      </div>
-                      <div class="h-16 bg-white/5 rounded-xs p-2 flex flex-col justify-between">
-                        <div class="w-8 h-2 bg-white/20 rounded-xs"></div>
-                        <div class="w-full h-1 bg-[#EFD071] rounded-xs"></div>
-                      </div>
-                    </div>
-                    <div class="h-12 bg-white/5 rounded-xs"></div>
-                  </div>
-                  <!-- Monitor 2 (Foreground Primary Screen) -->
-                  <div class="relative z-10 w-11/12 h-5/6 bg-[#2A3055] rounded-xl shadow-2xl p-4 flex flex-col justify-between">
-                    <!-- Window Top Bar -->
-                    <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                      <div class="flex items-center gap-2">
-                        <div class="w-3 h-3 rounded-pill bg-red-500"></div>
-                        <div class="w-3 h-3 rounded-pill bg-[#EFD071]"></div>
-                        <div class="w-3 h-3 rounded-pill bg-[#4E8F66]"></div>
-                        <span class="font-label-sm text-label-sm font-bold text-white/80 ml-2">SIMPLY INFORMATION PLANTATION - REKAP HARIAN KEBUN</span>
-                      </div>
-                      <div class="flex items-center gap-2 text-white/40">
-                        <span class="material-symbols-outlined text-[16px]">sync</span>
-                      </div>
-                    </div>
-                    <!-- Interface Content Layout -->
-                    <div class="grid grid-cols-12 gap-3 py-3 flex-1">
-                      <!-- Left Mini Sidebar -->
-                      <div class="col-span-3 bg-white/5 rounded-lg p-2.5 flex flex-col gap-2">
-                        <div class="h-4 bg-[#7CC4E6]/40 rounded-xs w-4/5"></div>
-                        <div class="h-3 bg-white/10 rounded-xs w-full"></div>
-                        <div class="h-3 bg-white/10 rounded-xs w-3/4"></div>
-                        <div class="h-3 bg-white/10 rounded-xs w-5/6"></div>
-                        <div class="h-3 bg-white/10 rounded-xs w-2/3 mt-auto"></div>
-                      </div>
-                      <!-- Center/Right Dashboard Workspace -->
-                      <div class="col-span-9 flex flex-col gap-3">
-                        <!-- Clean Chart SVG -->
-                        <div class="bg-white/5 rounded-lg p-3 flex flex-col justify-between h-28">
-                          <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-bold text-white/70">Trend Panen TBS (Tandan Buah Segar)</span>
-                            <span class="text-[11px] text-[#9CC3A8] font-bold">Blok A - D</span>
-                          </div>
-                          <svg class="w-full h-10 mt-1" fill="none" viewBox="0 0 300 45">
-                            <path d="M0 38 Q 40 10, 80 25 T 160 15 T 240 28 T 300 8" fill="none" stroke="#7CC4E6" stroke-width="2.5"></path>
-                            <path d="M0 38 Q 40 10, 80 25 T 160 15 T 240 28 T 300 8 L 300 45 L 0 45 Z" fill="rgba(124, 196, 230, 0.15)"></path>
-                          </svg>
+              <!-- Right: Unified SIP Dashboard -->
+              <div class="lg:col-span-6 relative flex items-center justify-center lg:justify-end">
+                <div class="relative w-full max-w-[600px]">
+                  <div class="absolute inset-8 bg-[#7CC4E6]/15 blur-3xl rounded-full" aria-hidden="true"></div>
+                  <div class="relative rounded-2xl border border-white/15 bg-[#202641] p-2 shadow-[0_28px_80px_-28px_rgba(0,0,0,0.75)]">
+                    <div class="overflow-hidden rounded-xl border border-white/10 bg-[#2A3055]">
+                      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-[#333A6E] border-b border-white/10">
+                        <div class="flex items-center gap-2 shrink-0" aria-hidden="true">
+                          <span class="w-2.5 h-2.5 rounded-full bg-[#E77575]"></span>
+                          <span class="w-2.5 h-2.5 rounded-full bg-[#EFD071]"></span>
+                          <span class="w-2.5 h-2.5 rounded-full bg-[#76B98A]"></span>
                         </div>
-                        <!-- Authentic Harvest Data Table -->
-                        <div class="bg-white/5 rounded-lg p-2.5 flex-1 flex flex-col justify-between text-[11px]">
-                          <div class="grid grid-cols-4 pb-1.5 border-b border-white/10 font-bold text-white/50 uppercase">
-                            <span>Divisi</span>
-                            <span>Blok</span>
-                            <span>Status</span>
-                            <span class="text-right">Armada</span>
+                        <span class="min-w-0 flex-1 truncate text-center font-label-sm text-[10px] sm:text-label-sm font-bold tracking-wide text-white/75">SIP — REKAP HARIAN KEBUN</span>
+                        <span class="flex items-center gap-1.5 shrink-0 text-[9px] font-bold uppercase tracking-wider text-[#9CC3A8]"><span class="w-1.5 h-1.5 rounded-full bg-[#76B98A]"></span>Live</span>
+                      </div>
+                      <div class="grid grid-cols-[52px_minmax(0,1fr)] sm:grid-cols-[132px_minmax(0,1fr)]">
+                        <aside class="flex flex-col items-center sm:items-stretch gap-2 px-2 sm:px-3 py-4 bg-[#242B4C] border-r border-white/10">
+                          <div class="flex items-center justify-center sm:justify-start gap-2 h-9 mb-2 px-1">
+                            <span class="flex w-8 h-8 shrink-0 items-center justify-center rounded-lg bg-[#4E8F66] font-label-sm text-label-sm text-white">S</span>
+                            <span class="hidden sm:block font-label-sm text-label-sm text-white">SIP</span>
                           </div>
-                          <div class="grid grid-cols-4 py-1 border-b border-white/5 text-white/90">
-                            <span>Divisi 1</span>
-                            <span>B-12</span>
-                            <span class="text-[#9CC3A8]">Selesai</span>
-                            <span class="text-right">DT-04</span>
+                          <div class="flex items-center justify-center sm:justify-start gap-2 rounded-lg bg-[#7CC4E6]/15 px-2 py-2.5 text-[#7CC4E6]">
+                            <span class="material-symbols-outlined text-[18px]">dashboard</span>
+                            <span class="hidden sm:block text-[11px] font-semibold">Dashboard</span>
                           </div>
-                          <div class="grid grid-cols-4 py-1 border-b border-white/5 text-white/90">
-                            <span>Divisi 2</span>
-                            <span>C-08</span>
-                            <span class="text-[#EFD071]">Proses</span>
-                            <span class="text-right">DT-07</span>
+                          <div class="flex items-center justify-center sm:justify-start gap-2 px-2 py-2.5 text-white/45">
+                            <span class="material-symbols-outlined text-[18px]">potted_plant</span>
+                            <span class="hidden sm:block text-[11px] font-medium">Kebun</span>
                           </div>
-                          <div class="grid grid-cols-4 py-1 text-white/90">
-                            <span>Divisi 3</span>
-                            <span>A-04</span>
-                            <span class="text-[#7CC4E6]">Angkut</span>
-                            <span class="text-right">DT-02</span>
+                          <div class="flex items-center justify-center sm:justify-start gap-2 px-2 py-2.5 text-white/45">
+                            <span class="material-symbols-outlined text-[18px]">factory</span>
+                            <span class="hidden sm:block text-[11px] font-medium">Pabrik</span>
+                          </div>
+                          <div class="flex items-center justify-center sm:justify-start gap-2 px-2 py-2.5 text-white/45">
+                            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+                            <span class="hidden sm:block text-[11px] font-medium">Armada</span>
+                          </div>
+                        </aside>
+                        <div class="min-w-0 p-3 sm:p-4 flex flex-col gap-3">
+                          <div class="flex items-center justify-between gap-2">
+                            <div>
+                              <p class="text-[9px] uppercase tracking-[0.14em] text-white/40">Operasional kebun</p>
+                              <p class="text-[12px] sm:text-[14px] font-bold text-white">Ringkasan Harian</p>
+                            </div>
+                            <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[9px] font-semibold text-white/60">Hari ini</span>
+                          </div>
+                          <div class="rounded-xl border border-white/10 bg-[#333A6E]/60 p-3">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="text-[10px] sm:text-[11px] font-bold text-white/75">Trend Panen TBS</span>
+                              <span class="text-[9px] sm:text-[10px] text-[#9CC3A8] font-bold">Blok A–D</span>
+                            </div>
+                            <svg class="w-full h-20 mt-2" fill="none" viewBox="0 0 320 80" preserveAspectRatio="none" role="img" aria-label="Grafik tren panen tandan buah segar">
+                              <defs>
+                                <linearGradient id="sip-chart-fill" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="0%" stop-color="#7CC4E6" stop-opacity="0.3"></stop>
+                                  <stop offset="100%" stop-color="#7CC4E6" stop-opacity="0"></stop>
+                                </linearGradient>
+                              </defs>
+                              <path d="M0 64 C35 62 42 27 78 35 S125 65 158 43 S204 14 236 31 S281 65 320 16 L320 80 L0 80 Z" fill="url(#sip-chart-fill)"></path>
+                              <path d="M0 64 C35 62 42 27 78 35 S125 65 158 43 S204 14 236 31 S281 65 320 16" stroke="#7CC4E6" stroke-width="3" stroke-linecap="round"></path>
+                              <circle cx="320" cy="16" r="4" fill="#7CC4E6"></circle>
+                            </svg>
+                          </div>
+                          <div class="overflow-hidden rounded-xl border border-white/10 bg-white/[0.035] text-[9px] sm:text-[11px]">
+                            <div class="grid grid-cols-4 gap-2 px-3 py-2.5 bg-white/[0.035] border-b border-white/10 font-bold text-white/45 uppercase tracking-wider">
+                              <span>Divisi</span>
+                              <span>Blok</span>
+                              <span>Status</span>
+                              <span class="text-right">Armada</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 px-3 py-3 border-b border-white/5 text-white/85">
+                              <span>Divisi 1</span>
+                              <span>B-12</span>
+                              <span class="text-[#9CC3A8]">Selesai</span>
+                              <span class="text-right">DT-04</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 px-3 py-3 border-b border-white/5 text-white/85">
+                              <span>Divisi 2</span>
+                              <span>C-08</span>
+                              <span class="text-[#EFD071]">Proses</span>
+                              <span class="text-right">DT-07</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 px-3 py-3 text-white/85">
+                              <span>Divisi 3</span>
+                              <span>A-04</span>
+                              <span class="text-[#7CC4E6]">Angkut</span>
+                              <span class="text-right">DT-02</span>
+                            </div>
                           </div>
                         </div>
                       </div>
+                      <div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#242B4C] border-t border-white/10 text-[9px] text-white/40">
+                        <span>Simply Information Plantation</span>
+                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#4E8F66]"></span>Sistem terhubung</span>
+                      </div>
                     </div>
-                    <!-- Monitor Base Stand Minimal -->
-                    <div class="w-20 h-1.5 bg-white/20 mx-auto rounded-pill mt-1"></div>
                   </div>
                 </div>
               </div>
@@ -394,7 +395,7 @@
       <div class="max-w-[1440px] mx-auto px-margin">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pb-space-2xl border-b border-white/10">
           <div class="md:col-span-5 flex flex-col pr-space-lg">
-            <div class="mb-space-md bg-surface-container-lowest inline-block p-space-xs rounded-xs w-fit">
+            <div class="mb-space-md bg-transparent inline-block p-space-xs rounded-xs w-fit">
               <img alt="Durio Indigo" class="h-12 w-auto object-contain p-1" src="assets/images/durioLogo.png">
             </div>
             <p class="font-headline-sm text-headline-sm text-secondary-container mb-space-sm font-bold">Take your business to the next level.</p>
@@ -427,12 +428,21 @@
             <h4 class="font-category-eyebrow text-category-eyebrow uppercase text-secondary-container mb-space-md">Kontak &amp; Kantor</h4>
             <div class="flex flex-col gap-space-md font-body-sm text-body-sm text-surface-container-high">
               <div>
-                <strong class="text-on-primary block font-bold">Head Office</strong>
-                <span>Graha Mangatur ll<br>Jl. Kapten Maulana Lubis No. 9<br>Medan, Sumatera Utara<br>+6261 30002772<br>info@durioindigo.co.id</span>
+                <strong class="text-on-primary font-bold"><span class="material-symbols-outlined footer-contact-icon" aria-hidden="true">apartment</span><span>Head Office</span></strong>
+                <div class="footer-contact-row">
+                  <span class="material-symbols-outlined footer-contact-icon" aria-hidden="true">location_on</span>
+                  <address class="not-italic">Graha Mangatur ll<br>Jl. Kapten Maulana Lubis No. 9<br>Medan, Sumatera Utara</address>
+                </div>
+                <a class="footer-contact-link" href="tel:+626130002772"><span class="material-symbols-outlined footer-contact-icon" aria-hidden="true">call</span><span>+6261 30002772</span></a>
+                <a class="footer-contact-link" href="mailto:info@durioindigo.co.id"><span class="material-symbols-outlined footer-contact-icon" aria-hidden="true">mail</span><span>info@durioindigo.co.id</span></a>
               </div>
               <div>
-                <strong class="text-on-primary block font-bold">Yogyakarta</strong>
-                <span>Jl. Krangan No.44,<br>Cokrodiningratan, Kec. Jetis,<br>Kota Yogyakarta, Daerah<br>Istimewa Yogyakarta 55233<br>0274 2800276</span>
+                <strong class="text-on-primary font-bold"><span class="material-symbols-outlined footer-contact-icon" aria-hidden="true">apartment</span><span>Yogyakarta</span></strong>
+                <div class="footer-contact-row">
+                  <span class="material-symbols-outlined footer-contact-icon" aria-hidden="true">location_on</span>
+                  <address class="not-italic">Jl. Krangan No.44,<br>Cokrodiningratan, Kec. Jetis,<br>Kota Yogyakarta, Daerah<br>Istimewa Yogyakarta 55233</address>
+                </div>
+                <a class="footer-contact-link" href="tel:+622742800276"><span class="material-symbols-outlined footer-contact-icon" aria-hidden="true">call</span><span>0274 2800276</span></a>
               </div>
             </div>
           </div>
