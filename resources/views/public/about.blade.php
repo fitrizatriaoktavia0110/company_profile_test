@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang Kami | PT. Durio Indigo')
+@section('title', $page->meta_title ?? 'Tentang Kami | PT. Durio Indigo')
+@if ($page?->meta_description || $siteSettings->site_description)
+    @section('meta_description', $page?->meta_description ?? $siteSettings->site_description)
+@endif
 
 @section('content')
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
@@ -25,7 +28,7 @@
               <span class="text-white/40">/</span>
               <span class="text-white">Tentang</span>
             </nav>
-            <h1 class="font-display-xl text-display-xl text-on-primary font-extrabold tracking-tight">Tentang Kami</h1>
+            <h1 class="font-display-xl text-display-xl text-on-primary font-extrabold tracking-tight">{{ $hero?->title ?? 'Tentang Kami' }}</h1>
             <div class="w-24 h-1.5 bg-secondary-container mt-space-sm rounded-pill"></div>
           </div>
         </section>

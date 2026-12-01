@@ -1,6 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Portofolio | PT. Durio Indigo')
+@section('title', $page->meta_title ?? 'Portofolio | PT. Durio Indigo')
+@if ($page?->meta_description || $siteSettings->site_description)
+    @section('meta_description', $page?->meta_description ?? $siteSettings->site_description)
+@endif
+
+@php
+    // shortkey: section mockup tetap statis per slug; produk baru dari admin hanya bisa mengubah teks produk yang sudah dipetakan.
+    $prod = fn ($slug) => $products->firstWhere('slug', $slug);
+@endphp
 
 @section('content')
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
@@ -12,9 +20,9 @@
           <div class="absolute top-0 right-0 w-96 h-96 bg-primary-container/40 rounded-pill blur-3xl pointer-events-none"></div>
           <div class="relative max-w-[1280px] mx-auto px-margin flex flex-col items-center text-center">
             <span class="font-category-eyebrow text-category-eyebrow text-secondary-container uppercase tracking-widest mb-space-sm">Portfolio &amp; Solutions</span>
-            <h1 class="font-display-xl text-display-xl tracking-tight text-on-primary font-extrabold uppercase">OUR PRODUCTS</h1>
+            <h1 class="font-display-xl text-display-xl tracking-tight text-on-primary font-extrabold uppercase">{{ $hero?->title ?? 'OUR PRODUCTS' }}</h1>
             <div class="w-20 h-1.5 bg-secondary-container mt-space-md mb-space-lg rounded-pill"></div>
-            <p class="font-body-lg text-body-lg text-surface-container-high max-w-2xl">Solusi platform perangkat lunak kelas enterprise yang dirancang khusus untuk efisiensi operasional terintegrasi, skalabilitas data, dan transformasi digital menyeluruh.</p>
+            <p class="font-body-lg text-body-lg text-surface-container-high max-w-2xl">{{ $hero?->subtitle ?? 'Solusi platform perangkat lunak kelas enterprise yang dirancang khusus untuk efisiensi operasional terintegrasi, skalabilitas data, dan transformasi digital menyeluruh.' }}</p>
             <!-- Technical Filter Tabs -->
             <div class="mt-space-xl flex flex-wrap items-center justify-center gap-space-sm">
               <span class="px-space-md py-space-xs rounded-xs bg-surface-container-lowest text-primary font-label-md text-label-md">Semua Solusi</span>
@@ -42,9 +50,11 @@
                     <span class="font-headline-sm text-headline-sm font-bold text-on-primary">SIP Platform</span>
                   </div>
                 </div>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-on-primary leading-tight mb-space-xs">Simply Information Plantation (SIP)</h2>
-                <p class="font-headline-sm text-headline-sm text-secondary-container mb-space-md font-semibold">Sistem Manajemen Perusahaan Kelapa Sawit</p>
-                <p class="font-body-md text-body-md text-surface-container-high mb-space-lg">Solusi ERP terintegrasi end-to-end yang dirancang khusus untuk mengelola seluruh rantai pasok perkebunan kelapa sawit, mulai dari agronomi tanaman, operasional pabrik kelapa sawit (PMKS), hingga pelaporan neraca keuangan konsolidasi.</p>
+                @if ($sip = $prod('sip'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-on-primary leading-tight mb-space-xs">{{ $sip->title }}</h2>
+                <p class="font-headline-sm text-headline-sm text-secondary-container mb-space-md font-semibold">{{ $sip->summary }}</p>
+                <p class="font-body-md text-body-md text-surface-container-high mb-space-lg">{{ $sip->description ?: $sip->summary }}</p>
+                @endif
                 <!-- 9 Modul dengan centang hijau -->
                 <div class="grid grid-cols-2 gap-x-space-md gap-y-space-sm w-full mb-space-xl">
                   <div class="flex items-center gap-space-xs">
@@ -251,8 +261,10 @@
               <!-- Info Column di Kanan -->
               <div class="lg:col-span-6 flex flex-col items-start order-1 lg:order-2">
                 <span class="px-space-md py-space-xs rounded-xs bg-white/20 text-on-primary font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold"> MOBILE ENTERPRISE SUITE </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">Absensi Online Enterprise</h2>
-                <p class="font-body-lg text-body-lg text-white/90 mb-space-lg leading-relaxed">Aplikasi absensi mobile pintar dengan verifikasi biometrik dan geofencing presisi tinggi untuk instansi dan korporasi.</p>
+                @if ($absensi = $prod('absensi-online-enterprise'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">{{ $absensi->title }}</h2>
+                <p class="font-body-lg text-body-lg text-white/90 mb-space-lg leading-relaxed">{{ $absensi->description ?: $absensi->summary }}</p>
+                @endif
                 <!-- Fitur Bercentang -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm w-full mb-space-xl">
                   <div class="flex items-center gap-space-xs">
@@ -350,8 +362,10 @@
               <!-- Info Column di Kanan -->
               <div class="lg:col-span-6 flex flex-col items-start">
                 <span class="px-space-md py-space-xs rounded-xs bg-white/20 text-on-primary font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold"> EDUCATION ERP SYSTEM </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">Greenschool</h2>
-                <p class="font-body-lg text-body-lg text-white/90 mb-space-lg leading-relaxed">Aplikasi ERP untuk pendidikan sekolah, mengintegrasikan seluruh modul saling berhubungan.</p>
+                @if ($greenschool = $prod('greenschool'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">{{ $greenschool->title }}</h2>
+                <p class="font-body-lg text-body-lg text-white/90 mb-space-lg leading-relaxed">{{ $greenschool->description ?: $greenschool->summary }}</p>
+                @endif
                 <!-- Fitur Greenschool -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm w-full mb-space-xl">
                   <div class="flex items-center gap-space-xs">
@@ -402,9 +416,11 @@
               <!-- Info di Kiri -->
               <div class="lg:col-span-6 flex flex-col items-start">
                 <span class="px-space-md py-space-xs rounded-xs bg-surface-container-highest/20 text-secondary-container font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold"> HIGHER EDUCATION PLATFORM </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-on-primary mb-space-xs">Kampusku</h2>
-                <p class="font-headline-sm text-headline-sm text-surface-container-high mb-space-md font-semibold">Sistem Informasi Akademik dan E-Learning Perguruan Tinggi Terpadu</p>
-                <p class="font-body-md text-body-md text-surface-container-high mb-space-lg">Infrastruktur digital kampus skala besar yang mengintegrasikan Rencana Studi (KRS), penilaian berkas akreditasi, portal dosen pengampu, serta repositori riset dan perpustakaan digital secara komprehensif.</p>
+                @if ($kampusku = $prod('kampusku'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-on-primary mb-space-xs">{{ $kampusku->title }}</h2>
+                <p class="font-headline-sm text-headline-sm text-surface-container-high mb-space-md font-semibold">{{ $kampusku->summary }}</p>
+                <p class="font-body-md text-body-md text-surface-container-high mb-space-lg">{{ $kampusku->description ?: $kampusku->summary }}</p>
+                @endif
                 <!-- Modul Terstruktur -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md w-full mb-space-xl">
                   <div class="bg-white/5 p-3.5 rounded-lg flex items-start gap-3">
@@ -567,8 +583,10 @@
               <!-- Info di Kanan -->
               <div class="lg:col-span-6 flex flex-col items-start order-1 lg:order-2">
                 <span class="px-space-md py-space-xs rounded-xs bg-[#1B2150] text-secondary-container font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold"> SMART GOVERNANCE PLATFORM </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-space-xs">Kotaku</h2>
-                <p class="font-body-lg text-body-lg text-primary/90 mb-space-lg leading-relaxed font-medium">Platform smart city mobile terintegrasi untuk layanan warga, pelaporan infrastruktur kota, dan pemantauan tata ruang daerah.</p>
+                @if ($kotaku = $prod('kotaku'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-space-xs">{{ $kotaku->title }}</h2>
+                <p class="font-body-lg text-body-lg text-primary/90 mb-space-lg leading-relaxed font-medium">{{ $kotaku->description ?: $kotaku->summary }}</p>
+                @endif
                 <div class="flex flex-col gap-space-sm w-full mb-space-xl">
                   <div class="flex items-center gap-space-xs bg-white/40 p-2.5 rounded-lg">
                     <span class="material-symbols-outlined text-primary text-xl">location_on</span>
@@ -602,8 +620,10 @@
               <!-- Info di Kiri -->
               <div class="lg:col-span-6 flex flex-col items-start">
                 <span class="px-space-md py-space-xs rounded-xs bg-white/20 text-white font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold"> SMARTDESA 4.0 </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">Desaku Apps</h2>
-                <p class="font-body-lg text-body-lg text-white/90 mb-space-lg leading-relaxed">Aplikasi administrasi dan pelayanan mandiri warga desa.</p>
+                @if ($desaku = $prod('desaku-apps'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">{{ $desaku->title }}</h2>
+                <p class="font-body-lg text-body-lg text-white/90 mb-space-lg leading-relaxed">{{ $desaku->description ?: $desaku->summary }}</p>
+                @endif
                 <!-- Fitur Bercentang -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm w-full mb-space-xl">
                   <div class="flex items-center gap-space-xs">
@@ -689,8 +709,10 @@
               <!-- Info di Kiri -->
               <div class="lg:col-span-6 flex flex-col items-start">
                 <span class="px-space-md py-space-xs rounded-xs bg-white/10 text-secondary-container font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold"> HUMAN RESOURCE MANAGEMENT </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">HRDku</h2>
-                <p class="font-body-lg text-body-lg text-surface-container-high mb-space-xl leading-relaxed">Sistem manajemen personalia, KPI karyawan, dan penggajian fleksibel.</p>
+                @if ($hrdku = $prod('hrdku'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">{{ $hrdku->title }}</h2>
+                <p class="font-body-lg text-body-lg text-surface-container-high mb-space-xl leading-relaxed">{{ $hrdku->description ?: $hrdku->summary }}</p>
+                @endif
                 <!-- 4 Langkah Bernomor Asli Brosur -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md w-full mb-space-xl">
                   <div class="bg-white/5 p-4 rounded-lg border-l-4 border-secondary-container">
@@ -835,8 +857,10 @@
               <!-- Info di Kanan -->
               <div class="lg:col-span-6 flex flex-col items-start order-1 lg:order-2">
                 <span class="px-space-md py-space-xs rounded-xs bg-surface-container text-primary font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold"> DIGITAL HEALTHCARE PLATFORM </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-space-xs">Dokterku</h2>
-                <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-lg leading-relaxed">Platform layanan kesehatan digital untuk telekonsultasi dokter dan penjadwalan antrean poliklinik.</p>
+                @if ($dokterku = $prod('dokterku'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-space-xs">{{ $dokterku->title }}</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-lg leading-relaxed">{{ $dokterku->description ?: $dokterku->summary }}</p>
+                @endif
                 <!-- 8 Fitur Bercentang Dokterku -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm w-full mb-space-xl">
                   <div class="flex items-center gap-space-xs">
@@ -887,8 +911,10 @@
               <!-- Info di Kiri -->
               <div class="lg:col-span-6 flex flex-col items-start">
                 <span class="px-space-md py-space-xs rounded-xs bg-white text-primary font-label-sm text-label-sm uppercase tracking-wider mb-space-sm font-bold shadow-xs"> TOURISM &amp; REGIONAL CULTURE </span>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-space-xs">Travel City App</h2>
-                <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-xl leading-relaxed">Aplikasi eksplorasi potensi daerah yang memudahkan wisatawan menemukan kuliner khas, destinasi wisata unggulan, kalender agenda/event kebudayaan, serta pemesanan tiket online langsung.</p>
+                @if ($travelCity = $prod('travel-city-app'))
+                <h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-space-xs">{{ $travelCity->title }}</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-xl leading-relaxed">{{ $travelCity->description ?: $travelCity->summary }}</p>
+                @endif
                 <div class="grid grid-cols-2 gap-space-md w-full mb-space-xl">
                   <div class="bg-white p-3.5 rounded-lg shadow-xs">
                     <span class="material-symbols-outlined text-[#29A8E0] mb-1">restaurant</span>
@@ -970,96 +996,20 @@
             </div>
             <!-- Grid 5 Kolom x 3 Baris (15 Kotak Putih Rounded Berborder Tipis) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-md">
-              <!-- Klien 1: PT. Herfinta F & P -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">HF</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Herfinta F &amp; P</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Agro &amp; Plantation</span>
-              </div>
-              <!-- Klien 2: Klinik Gigi Dentes -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">KD</div>
-                <span class="font-label-md text-label-md font-bold text-primary">Klinik Gigi Dentes</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Healthcare Provider</span>
-              </div>
-              <!-- Klien 3: Pemkab Bantul -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">PB</div>
-                <span class="font-label-md text-label-md font-bold text-primary">Pemkab Bantul</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Pemerintah Daerah</span>
-              </div>
-              <!-- Klien 4: PT. Dharmasraya Lestarindo -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">DL</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Dharmasyara Lestarindo</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Agriculture</span>
-              </div>
-              <!-- Klien 5: PT. Khatulistiwa Sinergi Omnidaya -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">KS</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Khatulistiwa Sinergi Omnidaya</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Industrial Corporate</span>
-              </div>
-              <!-- Klien 6: Yayasan Bunda Siti Banun -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">SB</div>
-                <span class="font-label-md text-label-md font-bold text-primary">Yayasan Bunda Siti Banun</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Education Foundation</span>
-              </div>
-              <!-- Klien 7: PT. Karya Hevea Indonesia -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">KH</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Karya Hevea Indonesia</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Agro Industry</span>
-              </div>
-              <!-- Klien 8: PT. Samudra Sawit Nabati -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">SS</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Samudra Sawit Nabati</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Palm Oil Refineries</span>
-              </div>
-              <!-- Klien 9: PT. Simpang Kanan Lestarindo -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">SK</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Simpang Kanan Lestarindo</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Plantation Group</span>
-              </div>
-              <!-- Klien 10: PT. Raya Padang Langkat -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">RP</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Raya Padang Langkat</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Plantation</span>
-              </div>
-              <!-- Klien 11: PT. Hamparan Sentosa -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">HS</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Hamparan Sentosa</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Commercial Agriculture</span>
-              </div>
-              <!-- Klien 12: PT. Mujur Lestari -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">ML</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Mujur Lestari</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Resource Management</span>
-              </div>
-              <!-- Klien 13: PT. Gunung Selamat Lestarindo -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">GS</div>
-                <span class="font-label-md text-label-md font-bold text-primary">PT. Gunung Selamat Lestarindo</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Agro Corporation</span>
-              </div>
-              <!-- Klien 14: Bengkulu Sawit Lestari -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">BS</div>
-                <span class="font-label-md text-label-md font-bold text-primary">Bengkulu Sawit Lestari</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Mill &amp; Extraction</span>
-              </div>
-              <!-- Klien 15: Djalaluddin Pane Foundation -->
-              <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
-                <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">DP</div>
-                <span class="font-label-md text-label-md font-bold text-primary">Djalaluddin Pane Foundation</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Philanthropy &amp; Education</span>
-              </div>
+              @foreach ($customers as $customer)
+                @php
+                    $initials = collect(explode(' ', preg_replace('/[^A-Za-z0-9 ]/', '', $customer->company_name)))->filter()->take(2)->map(fn ($word) => strtoupper($word[0]))->implode('');
+                @endphp
+                <div class="bg-surface-container-lowest rounded-xl p-space-md border border-primary/10 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-md transition-shadow min-h-[140px]">
+                  @if ($customer->logo)
+                    <img alt="{{ $customer->company_name }}" class="h-12 w-auto max-w-[96px] object-contain mb-2" src="{{ asset('storage/'.$customer->logo) }}">
+                  @else
+                    <div class="w-12 h-12 rounded-pill bg-surface-container-high/60 flex items-center justify-center text-on-surface-variant font-bold text-lg mb-2">{{ $initials }}</div>
+                  @endif
+                  <span class="font-label-md text-label-md font-bold text-primary">{{ $customer->company_name }}</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">{{ $customer->website_url ? parse_url($customer->website_url, PHP_URL_HOST) : 'Klien' }}</span>
+                </div>
+              @endforeach
             </div>
           </div>
         </section>

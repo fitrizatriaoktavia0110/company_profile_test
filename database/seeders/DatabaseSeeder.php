@@ -15,11 +15,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // shortcut: semua akun seed memakai password 'password', ganti sebelum deploy
+        $users = [
+            ['name' => 'Super Admin', 'email' => 'superadmin@durioindigo.co.id', 'role' => 'Super Admin'],
+            ['name' => 'Editor', 'email' => 'editor@durioindigo.co.id', 'role' => 'Editor'],
+            ['name' => 'HR Manager', 'email' => 'hr@durioindigo.co.id', 'role' => 'HR Manager'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($users as $user) {
+            User::create($user + ['password' => 'password', 'is_active' => true]);
+        }
+
+        $this->call(InitialContentSeeder::class);
     }
 }

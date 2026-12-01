@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Karir | PT. Durio Indigo')
+@section('title', $page->meta_title ?? 'Karir | PT. Durio Indigo')
+@if ($page?->meta_description || $siteSettings->site_description)
+    @section('meta_description', $page?->meta_description ?? $siteSettings->site_description)
+@endif
 
 @section('content')
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
@@ -42,14 +45,12 @@
               <h1
                 class="font-display-xl text-display-xl text-on-primary tracking-tight mb-space-md font-extrabold"
               >
-                Karir &amp; Kolaborasi
+                {{ $hero?->title ?? 'Karir & Kolaborasi' }}
               </h1>
               <p
                 class="font-headline-sm text-headline-sm text-surface-container-high font-normal leading-relaxed mb-space-lg"
               >
-                Bergabunglah bersama tim rekayasa perangkat lunak dan solusi
-                enterprise kami di Medan. Bangun ekosistem teknologi yang
-                menggerakkan industri strategis Nusantara.
+                {{ $hero?->subtitle ?? 'Bergabunglah bersama tim rekayasa perangkat lunak dan solusi enterprise kami di Medan. Bangun ekosistem teknologi yang menggerakkan industri strategis Nusantara.' }}
               </p>
             </div>
             <!-- Key Metrics Strip -->
@@ -311,6 +312,7 @@
         <!-- Job Openings Directory Section -->
         <section class="w-full bg-surface-container-low py-space-2xl">
           <div class="max-w-[1440px] mx-auto px-margin">
+            @if ($careers->isEmpty())
             <!-- Section Title & Status Filters -->
             <div
               class="bg-surface-container-lowest rounded p-space-2xl text-center flex flex-col items-center justify-center py-20 border border-surface-container"
@@ -334,8 +336,36 @@
                 kembali secara berkala.
               </p>
             </div>
+            @else
             <!-- Job List Grid -->
-
+            <div class="flex flex-col gap-gutter">
+              @foreach ($careers as $career)
+                <div class="bg-surface-container-lowest rounded p-space-xl border border-surface-container shadow-sm hover:shadow-md transition-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-space-xs mb-space-xs">
+                      <span class="px-2 py-0.5 rounded bg-secondary-container text-primary-container font-label-sm text-label-sm font-bold uppercase tracking-wider">{{ $career->employment_type }}</span>
+                      <span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-label-sm text-label-sm">{{ $career->department }}</span>
+                      <span class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+                        <span class="material-symbols-outlined" style="font-size: 14px;">location_on</span>
+                        {{ $career->location }}
+                      </span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary font-bold tracking-tight mb-space-xs">{{ $career->title }}</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">{{ $career->description }}</p>
+                    @if ($career->deadline)
+                      <p class="font-label-sm text-label-sm text-on-surface-variant mt-space-sm">Batas lamaran: {{ $career->deadline->format('d M Y') }}</p>
+                    @endif
+                  </div>
+                  <div class="shrink-0">
+                    <a class="inline-flex items-center justify-center px-space-xl py-space-md bg-secondary-container hover:bg-secondary-fixed-dim text-primary-container font-label-md text-label-md font-bold uppercase rounded-lg shadow-[0px_4px_0px_#C9A100] transition-all transform hover:-translate-y-0.5" href="{{ $career->application_url ?: ($career->application_email ? 'mailto:'.$career->application_email : '#') }}">
+                      Lamar Sekarang
+                      <span class="material-symbols-outlined ml-space-xs text-[20px]">arrow_forward</span>
+                    </a>
+                  </div>
+                </div>
+              @endforeach
+            </div>
+            @endif
             <!-- Spontaneous Application Banner (Matching Reference Layout Note) -->
           </div>
         </section>

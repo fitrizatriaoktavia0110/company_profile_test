@@ -2,8 +2,344 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../resources/views/**/*.blade.php';
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary: #2c3364;
+    --color-primary-container: #333a6e;
+    --color-secondary: #7a6430;
+    --color-secondary-container: #efd071;
+    --color-secondary-fixed-dim: #e9d48a;
+    --color-tertiary: #22323c;
+    --color-tertiary-container: #2a3d49;
+    --color-tertiary-fixed-dim: #a3d3ec;
+    --color-on-primary: #fbfbfe;
+    --color-on-tertiary: #fbfbfe;
+    --color-on-tertiary-container: #7cc4e6;
+    --color-on-surface: #262a33;
+    --color-on-surface-variant: #4f525c;
+    --color-outline: #858791;
+    --color-outline-variant: #cbcbd6;
+    --color-surface: #f9fafd;
+    --color-surface-container: #edeff6;
+    --color-surface-container-low: #f2f4fa;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-high: #e7eaf2;
+    --color-surface-container-highest: #e1e4ed;
+    --color-surface-variant: #e1e4ed;
+
+    --font-body-sm: 'Plus Jakarta Sans', sans-serif;
+    --font-body-md: 'Plus Jakarta Sans', sans-serif;
+    --font-body-lg: 'Plus Jakarta Sans', sans-serif;
+    --font-headline-sm: 'Plus Jakarta Sans', sans-serif;
+    --font-headline-md: 'Plus Jakarta Sans', sans-serif;
+    --font-headline-lg: 'Plus Jakarta Sans', sans-serif;
+    --font-label-sm: 'Plus Jakarta Sans', sans-serif;
+    --font-label-md: 'Plus Jakarta Sans', sans-serif;
+    --font-category-eyebrow: 'Plus Jakarta Sans', sans-serif;
+    --font-display-xl: 'Plus Jakarta Sans', sans-serif;
+
+    --text-body-sm: 13px;
+    --text-body-sm--line-height: 20px;
+    --text-body-sm--letter-spacing: 0em;
+    --text-body-sm--font-weight: 400;
+    --text-body-md: 15px;
+    --text-body-md--line-height: 24px;
+    --text-body-md--letter-spacing: 0em;
+    --text-body-md--font-weight: 400;
+    --text-body-lg: 18px;
+    --text-body-lg--line-height: 28px;
+    --text-body-lg--letter-spacing: -0.01em;
+    --text-body-lg--font-weight: 400;
+    --text-label-sm: 11px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--letter-spacing: 0.06em;
+    --text-label-sm--font-weight: 700;
+    --text-label-md: 14px;
+    --text-label-md--line-height: 20px;
+    --text-label-md--letter-spacing: 0.02em;
+    --text-label-md--font-weight: 700;
+    --text-headline-sm: 20px;
+    --text-headline-sm--line-height: 28px;
+    --text-headline-sm--letter-spacing: 0em;
+    --text-headline-sm--font-weight: 600;
+    --text-headline-md: 26px;
+    --text-headline-md--line-height: 34px;
+    --text-headline-md--letter-spacing: -0.01em;
+    --text-headline-md--font-weight: 700;
+    --text-headline-lg: 38px;
+    --text-headline-lg--line-height: 48px;
+    --text-headline-lg--letter-spacing: -0.02em;
+    --text-headline-lg--font-weight: 700;
+    --text-category-eyebrow: 13px;
+    --text-category-eyebrow--line-height: 18px;
+    --text-category-eyebrow--letter-spacing: 0.14em;
+    --text-category-eyebrow--font-weight: 800;
+    --text-display-xl: 56px;
+    --text-display-xl--line-height: 64px;
+    --text-display-xl--letter-spacing: -0.03em;
+    --text-display-xl--font-weight: 800;
+
+    --spacing-space-xs: 0.25rem;
+    --spacing-space-sm: 0.5rem;
+    --spacing-space-md: 1rem;
+    --spacing-space-lg: 1.5rem;
+    --spacing-space-xl: 2.5rem;
+    --spacing-space-2xl: 4rem;
+    --spacing-gutter: 1.5rem;
+    --spacing-margin: 3rem;
+
+    --radius-pill: 0.75rem;
+}
+
+/* Gaya footer publik, dipindahkan dari assets/css/output.css lama. */
+@layer base {
+    body {
+        overscroll-behavior: none;
+    }
+
+    main > :first-child {
+        margin-top: 0 !important;
+    }
+
+    main > :last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+body > footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: 4.5rem;
+    padding-bottom: 1.75rem;
+    border-top: 1px solid rgba(239, 208, 113, 0.22);
+    background: radial-gradient(circle at 6% 0%, rgba(124, 196, 230, 0.13), transparent 30rem), radial-gradient(circle at 96% 100%, rgba(239, 208, 113, 0.08), transparent 26rem), linear-gradient(135deg, #303767 0%, #292f5b 55%, #242a50 100%);
+}
+
+body > footer::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, #7cc4e6 0%, #7cc4e6 18%, #efd071 18%, #efd071 42%, transparent 42%);
+}
+
+body > footer::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 22rem;
+    height: 22rem;
+    right: -11rem;
+    top: -12rem;
+    border: 1px solid rgba(124, 196, 230, 0.09);
+    border-radius: 9999px;
+    box-shadow: 0 0 0 3rem rgba(124, 196, 230, 0.025), 0 0 0 7rem rgba(124, 196, 230, 0.018);
+}
+
+body > footer > div {
+    position: relative;
+    z-index: 1;
+}
+
+body > footer > div > .grid {
+    gap: 2.75rem 2rem;
+    padding-bottom: 2.75rem;
+    border-bottom-color: rgba(251, 251, 254, 0.13);
+}
+
+body > footer .md\:col-span-5 {
+    padding-right: 2rem;
+}
+
+body > footer .md\:col-span-5 > div:first-child {
+    padding: 0;
+    margin-bottom: 1.25rem;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+body > footer .md\:col-span-5 > p:first-of-type {
+    max-width: 24rem;
+    margin-bottom: 0.625rem;
+    line-height: 1.4;
+}
+
+body > footer .md\:col-span-5 > p:last-of-type {
+    color: rgba(231, 234, 242, 0.78);
+}
+
+body > footer h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.15em;
+}
+
+body > footer h4::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    flex: none;
+    border-radius: 9999px;
+    background: #7cc4e6;
+}
+
+body > footer ul {
+    gap: 0.625rem;
+}
+
+body > footer li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    color: rgba(231, 234, 242, 0.82);
+    outline-offset: 4px;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+body > footer li a::before {
+    content: "";
+    width: 0;
+    height: 1px;
+    background: #efd071;
+    transition: width 180ms ease, margin-right 180ms ease;
+}
+
+body > footer li a::after {
+    content: "chevron_right";
+    margin-left: 0.375rem;
+    color: #7cc4e6;
+    font-family: "Material Symbols Outlined";
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.55;
+    transition: opacity 180ms ease;
+}
+
+body > footer li a:hover, body > footer li a:focus-visible {
+    color: #efd071;
+    transform: translateX(2px);
+}
+
+body > footer li a:hover::after, body > footer li a:focus-visible::after {
+    opacity: 1;
+}
+
+body > footer li a:hover::before, body > footer li a:focus-visible::before {
+    width: 0.75rem;
+    margin-right: 0.5rem;
+}
+
+body > footer .md\:col-span-4 > div {
+    gap: 0.875rem;
+}
+
+body > footer .md\:col-span-4 > div > div {
+    padding: 0.875rem 1rem;
+    border: 1px solid rgba(251, 251, 254, 0.11);
+    border-radius: 0.75rem;
+    background: rgba(251, 251, 254, 0.045);
+    color: rgba(231, 234, 242, 0.82);
+    line-height: 1.65;
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+body > footer .md\:col-span-4 > div > div:hover {
+    border-color: rgba(124, 196, 230, 0.28);
+    background: rgba(251, 251, 254, 0.065);
+}
+
+body > footer strong {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.625rem;
+    color: #fbfbfe;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.footer-contact-row, .footer-contact-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+}
+
+.footer-contact-link {
+    width: fit-content;
+    align-items: center;
+    margin-top: 0.5rem;
+    color: rgba(231, 234, 242, 0.82);
+    outline-offset: 3px;
+    transition: color 180ms ease;
+}
+
+.footer-contact-link:hover, .footer-contact-link:focus-visible {
+    color: #efd071;
+}
+
+.footer-contact-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    border: 0;
+    background: none;
+    color: #7cc4e6;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+body > footer strong .footer-contact-icon {
+    color: #efd071;
+}
+
+body > footer > div > div:last-child {
+    padding-top: 1.5rem;
+}
+
+body > footer > div > div:last-child p:first-child {
+    color: rgba(231, 234, 242, 0.68);
+}
+
+body > footer > div > div:last-child p:last-child:not(:first-child) {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid rgba(239, 208, 113, 0.18);
+    border-radius: 9999px;
+    background: rgba(239, 208, 113, 0.06);
+    letter-spacing: 0.12em;
+}
+
+@media (max-width: 767px) {
+    body > footer {
+        padding-top: 3.5rem;
+    }
+
+    body > footer > div > .grid {
+        gap: 2.25rem;
+        padding-bottom: 2.25rem;
+    }
+
+    body > footer .md\:col-span-5 {
+        padding-right: 0;
+    }
+
+    body > footer > div > div:last-child {
+        align-items: flex-start;
+        text-align: left;
+    }
 }

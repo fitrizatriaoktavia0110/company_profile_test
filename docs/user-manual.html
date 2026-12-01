@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Pengguna CMS Company Profile — PT. Durio Indigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#2c3364;
+    --navy-deep:#232a52;
+    --navy-soft:#3a4276;
+    --gold:#efd071;
+    --gold-soft:#f7e7b0;
+    --gold-deep:#7a6430;
+    --ice:#7cc4e6;
+    --white:#ffffff;
+    --card:#f8fafc;
+    --line:#e4e8f1;
+    --ink:#242938;
+    --muted:#5d6273;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;
+    font-size:9.7pt;
+    line-height:1.6;
+    color:var(--ink);
+    background:#e9ecf3;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .sheet{
+    max-width:182mm;
+    margin:0 auto;
+    background:var(--white);
+    padding:10mm 8mm 12mm;
+    box-shadow:0 8px 40px rgba(35,42,82,.14);
+  }
+  p{margin:0 0 2.4mm;}
+  ul,ol{margin:0 0 2.6mm;padding-left:5.2mm;}
+  li{margin:0 0 1.4mm;}
+  li::marker{color:var(--gold-deep);font-weight:700;}
+  strong{color:var(--navy);}
+  a{color:var(--navy);}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    position:relative;
+    overflow:hidden;
+    border-radius:4mm;
+    background:
+      radial-gradient(circle at 88% -12%, rgba(124,196,230,.20), transparent 62mm),
+      radial-gradient(circle at -8% 108%, rgba(239,208,113,.14), transparent 66mm),
+      linear-gradient(148deg, #343c72 0%, var(--navy) 46%, var(--navy-deep) 100%);
+    color:var(--white);
+    padding:16mm 15mm 13mm;
+    display:flex;
+    flex-direction:column;
+    min-height:247mm;
+    break-after:page;
+  }
+  .cover::before{
+    content:"";
+    position:absolute;
+    inset:0 0 auto 0;
+    height:2.4mm;
+    background:linear-gradient(90deg,var(--ice) 0%,var(--ice) 20%,var(--gold) 20%,var(--gold) 48%,transparent 48%);
+  }
+  .cover::after{
+    content:"";
+    position:absolute;
+    right:-42mm;top:-46mm;
+    width:118mm;height:118mm;
+    border:1px solid rgba(124,196,230,.16);
+    border-radius:50%;
+    box-shadow:0 0 0 15mm rgba(124,196,230,.05),0 0 0 32mm rgba(124,196,230,.03);
+  }
+  .cover > *{position:relative;z-index:1;}
+  .logo-chip{
+    width:44mm;
+    background:var(--white);
+    border-radius:3.4mm;
+    padding:4.6mm 5.4mm;
+    box-shadow:0 10px 26px rgba(16,20,41,.30);
+  }
+  .logo-chip img{display:block;width:100%;height:auto;}
+  .cover-eyebrow{
+    margin-top:20mm;
+    font-size:8.6pt;
+    font-weight:800;
+    letter-spacing:.30em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .cover h1{
+    margin:4mm 0 0;
+    font-size:24.5pt;
+    line-height:1.22;
+    font-weight:800;
+    letter-spacing:-.01em;
+    max-width:150mm;
+  }
+  .cover h1 span{color:var(--gold);}
+  .cover-sub{
+    margin:4.6mm 0 0;
+    font-size:11pt;
+    line-height:1.55;
+    color:rgba(251,251,254,.86);
+    max-width:132mm;
+  }
+  .cover-rule{
+    width:34mm;height:1.6mm;
+    margin:7.5mm 0 7mm;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--gold),rgba(239,208,113,.25));
+  }
+  .cover-meta{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4mm 7mm;
+    max-width:126mm;
+  }
+  .cover-meta .meta-label{
+    font-size:7.3pt;
+    font-weight:800;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ice);
+    margin-bottom:.8mm;
+  }
+  .cover-meta .meta-value{
+    font-size:9.6pt;
+    font-weight:600;
+    color:var(--white);
+    line-height:1.45;
+  }
+  .cover-foot{
+    margin-top:auto;
+    padding-top:9mm;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:6mm;
+    border-top:1px solid rgba(251,251,254,.18);
+  }
+  .cover-foot .org{
+    font-size:11pt;
+    font-weight:800;
+    letter-spacing:.02em;
+  }
+  .cover-foot .org small{
+    display:block;
+    font-size:8pt;
+    font-weight:500;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:rgba(251,251,254,.62);
+    margin-top:1mm;
+  }
+  .cover-foot .badge{
+    font-size:7.4pt;
+    font-weight:800;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--navy-deep);
+    background:var(--gold);
+    border-radius:999px;
+    padding:1.8mm 4.5mm;
+    white-space:nowrap;
+  }
+
+  /* ---------- CHAPTERS ---------- */
+  .chapter{break-before:page;}
+  .chapter-banner{
+    position:relative;
+    overflow:hidden;
+    border-radius:3.4mm;
+    background:linear-gradient(140deg,#343c72,var(--navy) 55%,var(--navy-deep));
+    color:var(--white);
+    padding:8.5mm 9mm 8mm;
+    margin:0 0 7mm;
+    break-inside:avoid;
+  }
+  .chapter-banner::after{
+    content:"";
+    position:absolute;
+    right:-18mm;bottom:-24mm;
+    width:64mm;height:64mm;
+    border:1px solid rgba(124,196,230,.18);
+    border-radius:50%;
+    box-shadow:0 0 0 9mm rgba(124,196,230,.06);
+  }
+  .chapter-chip{
+    display:inline-block;
+    font-size:7.6pt;
+    font-weight:800;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--navy-deep);
+    background:var(--gold);
+    border-radius:999px;
+    padding:1.4mm 4mm;
+  }
+  .chapter-banner h1{
+    margin:3.6mm 0 1.4mm;
+    font-size:18.5pt;
+    line-height:1.25;
+    font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .chapter-banner .chapter-desc{
+    margin:0;
+    font-size:9.2pt;
+    color:rgba(251,251,254,.78);
+    max-width:140mm;
+  }
+
+  h2{
+    font-size:12.6pt;
+    font-weight:800;
+    color:var(--navy);
+    margin:7.5mm 0 2.6mm;
+    padding-left:4.2mm;
+    position:relative;
+    line-height:1.3;
+    break-after:avoid;
+  }
+  h2::before{
+    content:"";
+    position:absolute;
+    left:0;top:.6mm;bottom:.6mm;
+    width:1.5mm;
+    border-radius:999px;
+    background:linear-gradient(180deg,var(--gold),var(--gold-soft));
+  }
+  h3{
+    font-size:10.3pt;
+    font-weight:800;
+    color:var(--navy-soft);
+    margin:4.6mm 0 1.6mm;
+    break-after:avoid;
+  }
+  .lead{
+    font-size:10.3pt;
+    color:var(--muted);
+    margin:0 0 4mm;
+    line-height:1.65;
+  }
+
+  /* ---------- CARDS / NOTES ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3mm;
+    padding:4.6mm 5.4mm 3.4mm;
+    margin:0 0 4.4mm;
+    break-inside:avoid;
+  }
+  .card h3{margin-top:0;}
+  .card p:last-child, .card ul:last-child, .card ol:last-child{margin-bottom:0;}
+  .note{
+    border-radius:0 2.6mm 2.6mm 0;
+    border-left:1.6mm solid var(--gold);
+    background:#fdf8e6;
+    padding:3.2mm 4.2mm;
+    margin:3.6mm 0 4.4mm;
+    font-size:9pt;
+    break-inside:avoid;
+  }
+  .note .tag{
+    display:block;
+    font-size:7.4pt;
+    font-weight:800;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin-bottom:1mm;
+  }
+  .note.danger{border-left-color:#c0483b;background:#fdf1ef;}
+  .note.danger .tag{color:#a03a2f;}
+  .note.info{border-left-color:var(--ice);background:#eef7fc;}
+  .note.info .tag{color:#2b6d8c;}
+  .note p:last-child{margin-bottom:0;}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:4.4mm;}
+  .cols .card{margin-bottom:0;}
+
+  /* ---------- TABLES ---------- */
+  .table-wrap{break-inside:avoid;margin:0 0 4.6mm;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:8.8pt;
+    line-height:1.5;
+  }
+  thead th{
+    background:var(--navy);
+    color:var(--white);
+    font-size:7.6pt;
+    font-weight:800;
+    letter-spacing:.10em;
+    text-transform:uppercase;
+    text-align:left;
+    padding:2.4mm 3mm;
+  }
+  thead th:first-child{border-radius:2mm 0 0 0;}
+  thead th:last-child{border-radius:0 2mm 0 0;}
+  tbody td{
+    padding:2.2mm 3mm;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:nth-child(even){background:var(--card);}
+  tbody tr:last-child td{border-bottom:1.4px solid var(--navy);}
+  td.center,th.center{text-align:center;}
+  .yes{color:#1f7a4d;font-weight:800;}
+  .no{color:#a8adbc;font-weight:700;}
+
+  .pill{
+    display:inline-block;
+    font-size:7.4pt;
+    font-weight:800;
+    letter-spacing:.06em;
+    border-radius:999px;
+    padding:.6mm 2.6mm;
+    white-space:nowrap;
+  }
+  .pill.navy{background:#e8ebf7;color:var(--navy);}
+  .pill.gold{background:#faf0cd;color:var(--gold-deep);}
+  .pill.gray{background:#eceef4;color:var(--muted);}
+  .pill.green{background:#e3f4eb;color:#1f7a4d;}
+
+  /* ---------- STEPS ---------- */
+  ol.steps{
+    list-style:none;
+    counter-reset:step;
+    padding-left:0;
+    margin:0 0 4mm;
+  }
+  ol.steps > li{
+    counter-increment:step;
+    position:relative;
+    padding-left:9.4mm;
+    margin:0 0 2.6mm;
+    break-inside:avoid;
+  }
+  ol.steps > li::before{
+    content:counter(step);
+    position:absolute;
+    left:0;top:.1mm;
+    width:6mm;height:6mm;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--gold);
+    font-size:8.4pt;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .ui{
+    font-weight:800;
+    color:var(--navy);
+    white-space:nowrap;
+  }
+  code{
+    font-family:Consolas,'Courier New',monospace;
+    font-size:8.6pt;
+    background:#eef0f7;
+    color:var(--navy-soft);
+    border-radius:1.2mm;
+    padding:.2mm 1.5mm;
+  }
+
+  /* ---------- FIGURES ---------- */
+  figure.shot{
+    margin:3.6mm 0 5.4mm;
+    padding:2.4mm;
+    border:1px solid var(--line);
+    border-radius:2.8mm;
+    background:var(--white);
+    box-shadow:0 2px 10px rgba(35,42,82,.06);
+    break-inside:avoid;
+  }
+  figure.shot img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:1.8mm;
+  }
+  figure.shot figcaption{
+    display:flex;
+    align-items:baseline;
+    gap:2.6mm;
+    padding:2.2mm 1.4mm .4mm;
+    font-size:8.2pt;
+    line-height:1.45;
+    color:var(--muted);
+  }
+  figure.shot figcaption .fig-no{
+    flex:none;
+    font-size:7.3pt;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+  }
+
+  /* ---------- TOC ---------- */
+  .toc{break-after:page;}
+  .toc-head{
+    display:flex;
+    align-items:center;
+    gap:4mm;
+    margin:0 0 6mm;
+  }
+  .toc-head .rule{
+    flex:1;
+    height:1.4mm;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--gold),rgba(239,208,113,.2));
+  }
+  .toc h1{
+    margin:0;
+    font-size:17pt;
+    font-weight:800;
+    color:var(--navy);
+    white-space:nowrap;
+  }
+  .toc-list{list-style:none;margin:0 0 7mm;padding:0;}
+  .toc-list li{
+    display:flex;
+    gap:4mm;
+    align-items:flex-start;
+    padding:3mm 0;
+    border-bottom:1px solid var(--line);
+    margin:0;
+  }
+  .toc-list .toc-no{
+    flex:none;
+    width:9.5mm;height:9.5mm;
+    border-radius:2.4mm;
+    background:var(--navy);
+    color:var(--gold);
+    font-size:10.5pt;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .toc-list .toc-body strong{
+    display:block;
+    font-size:10.6pt;
+    color:var(--navy);
+    margin-bottom:.4mm;
+  }
+  .toc-list .toc-body span{
+    font-size:8.6pt;
+    color:var(--muted);
+  }
+  .docinfo td:first-child{
+    width:34mm;
+    font-weight:700;
+    color:var(--navy);
+    white-space:nowrap;
+  }
+
+  /* ---------- MISC ---------- */
+  .closing{
+    break-before:page;
+  }
+  .signature{
+    margin-top:9mm;
+    padding-top:5mm;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    gap:8mm;
+    color:var(--muted);
+    font-size:8.6pt;
+  }
+  .kpi{
+    display:flex;
+    gap:3.4mm;
+    margin:0 0 4.4mm;
+  }
+  .kpi .kpi-box{
+    flex:1;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2.6mm;
+    padding:3.4mm 4mm 2.8mm;
+    break-inside:avoid;
+  }
+  .kpi .kpi-box b{
+    display:block;
+    font-size:12.5pt;
+    color:var(--navy);
+    line-height:1.2;
+    margin-bottom:.8mm;
+  }
+  .kpi .kpi-box span{font-size:8.2pt;color:var(--muted);}
+
+  @media print{
+    body{background:var(--white);font-size:9.6pt;}
+    .sheet{max-width:none;margin:0;padding:0;box-shadow:none;}
+    .cover{min-height:252mm;}
+  }
+  @page{
+    size:A4;
+    margin:15mm 13mm 15mm;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ============ COVER ============ -->
+  <section class="cover">
+    <div class="logo-chip"><img src="../public/assets/images/durioLogo.png" alt="Logo Durio"></div>
+    <div class="cover-eyebrow">Panduan Pengguna Resmi</div>
+    <h1>Sistem Manajemen Konten<br><span>Company Profile</span><br>PT. Durio Indigo</h1>
+    <p class="cover-sub">Petunjuk operasional harian untuk mengelola konten situs web perusahaan — mulai dari halaman, navigasi, layanan, portofolio, karier, hingga pesan dari pengunjung.</p>
+    <div class="cover-rule"></div>
+    <div class="cover-meta">
+      <div>
+        <div class="meta-label">Versi Aplikasi</div>
+        <div class="meta-value">CMS v1.0 — Laravel 13</div>
+      </div>
+      <div>
+        <div class="meta-label">Tanggal Dokumen</div>
+        <div class="meta-value">Desember 2026</div>
+      </div>
+      <div>
+        <div class="meta-label">Pengguna Dokumen</div>
+        <div class="meta-value">Super Admin, Editor,<br>HR Manager</div>
+      </div>
+      <div>
+        <div class="meta-label">Klasifikasi</div>
+        <div class="meta-value">Internal — Tidak untuk<br>disebarluaskan</div>
+      </div>
+    </div>
+    <div class="cover-foot">
+      <div class="org">PT. Durio Indigo
+        <small>Company Profile Content Management System</small>
+      </div>
+      <div class="badge">Panduan Pengguna</div>
+    </div>
+  </section>
+
+  <!-- ============ TOC ============ -->
+  <section class="toc">
+    <div class="toc-head">
+      <h1>Daftar Isi</h1>
+      <div class="rule"></div>
+    </div>
+    <ul class="toc-list">
+      <li>
+        <div class="toc-no">1</div>
+        <div class="toc-body">
+          <strong>Pendahuluan &amp; Matriks Hak Akses</strong>
+          <span>Tentang sistem, alamat akses, cara masuk dan keluar, serta pembagian hak akses tiap peran pengguna.</span>
+        </div>
+      </li>
+      <li>
+        <div class="toc-no">2</div>
+        <div class="toc-body">
+          <strong>Pengenalan Antarmuka Dashboard</strong>
+          <span>Susunan halaman admin: sidebar, kartu statistik, pintasan, notifikasi status, dan tampilan di ponsel.</span>
+        </div>
+      </li>
+      <li>
+        <div class="toc-no">3</div>
+        <div class="toc-body">
+          <strong>Panduan Role Editor &amp; Super Admin</strong>
+          <span>Pengaturan situs, navigasi, halaman &amp; section, layanan, portofolio, dan data pelanggan.</span>
+        </div>
+      </li>
+      <li>
+        <div class="toc-no">4</div>
+        <div class="toc-body">
+          <strong>Panduan Role HR Manager &amp; Super Admin</strong>
+          <span>Mengelola lowongan karier dan menangani pesan masuk dari formulir kontak publik.</span>
+        </div>
+      </li>
+      <li>
+        <div class="toc-no">5</div>
+        <div class="toc-body">
+          <strong>Aturan Sistem &amp; Guardrails</strong>
+          <span>Batas ukuran berkas, batas percobaan masuk, konsekuensi penghapusan data, dan kebiasaan perawatan konten.</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="card">
+      <h3>Tentang dokumen ini</h3>
+      <table class="docinfo">
+        <tbody>
+          <tr><td>Nama dokumen</td><td>Panduan Pengguna CMS Company Profile PT. Durio Indigo</td></tr>
+          <tr><td>Versi dokumen</td><td>1.0 — Desember 2026</td></tr>
+          <tr><td>Disusun untuk</td><td>Staf non-teknis yang mengelola konten situs perusahaan</td></tr>
+          <tr><td>Cakupan</td><td>Seluruh menu area admin <code>/admin</code> versi CMS v1.0</td></tr>
+          <tr><td>Sumber gambar</td><td>Tangkapan layar langsung dari sistem yang berjalan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note info">
+      <span class="tag">Cara membaca panduan</span>
+      <p>Setiap bab dimulai dengan daftar peran yang dapat mengikuti langkah di dalamnya. Nama tombol dan kolom formulir ditulis <span class="ui">seperti ini</span> agar mudah dicocokkan dengan layar. Bacalah Bab 1 terlebih dahulu, lalu lanjutkan ke bab sesuai peran Anda.</p>
+    </div>
+  </section>
+
+  <!-- ============ BAB 1 ============ -->
+  <section class="chapter">
+    <div class="chapter-banner">
+      <span class="chapter-chip">Bab 1</span>
+      <h1>Pendahuluan &amp; Matriks Hak Akses</h1>
+      <p class="chapter-desc">Mengenal sistem CMS, cara masuk dan keluar dari area admin, serta batas kewenangan tiap peran pengguna.</p>
+    </div>
+
+    <h2>1.1 Tentang Sistem CMS</h2>
+    <p class="lead">CMS (Content Management System) adalah "ruang kerja" berbasis web untuk memperbarui isi situs Company Profile PT. Durio Indigo tanpa perlu menyentuh kode program.</p>
+    <p>Melalui area admin, seluruh konten berikut dikelola secara mandiri:</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Konten halaman</h3>
+        <ul>
+          <li>Identitas situs, logo, favicon, dan warna tema</li>
+          <li>Menu navigasi atas dan tautan footer</li>
+          <li>Halaman bawaan dan halaman tambahan beserta section-nya</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Konten bisnis</h3>
+        <ul>
+          <li>Layanan yang ditawarkan perusahaan</li>
+          <li>Portofolio proyek dan daftar pelanggan</li>
+          <li>Lowongan karier dan pesan dari pengunjung</li>
+        </ul>
+      </div>
+    </div>
+    <p>Semua perubahan yang disimpan langsung tampil di situs publik setelah pengunjung memuat ulang halaman (kecuali konten yang statusnya draf atau nonaktif).</p>
+
+    <h2>1.2 Alamat Akses</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:30%">Halaman</th><th style="width:34%">Alamat</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Formulir masuk</td><td><code>/login</code></td><td>Pintu masuk area admin. Contoh: <code>https://durioindigo.co.id/login</code></td></tr>
+          <tr><td>Area admin</td><td><code>/admin</code></td><td>Hanya bisa dibuka setelah masuk. Halaman ini adalah dashboard.</td></tr>
+          <tr><td>Situs publik</td><td><code>/</code></td><td>Tampilan yang dilihat pengunjung. Gunakan tautan <span class="ui">Lihat Situs</span> di area admin.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <span class="tag">Catatan</span>
+      <p>Akun admin diberikan oleh Super Admin atau tim IT perusahaan. Jangan menuliskan atau membagikan kata sandi melalui dokumen, pesan grup, atau media publik. Jika kata sandi lupa, hubungi administrator sistem untuk pengaturan ulang.</p>
+    </div>
+
+    <h2>1.3 Masuk dan Keluar</h2>
+    <figure class="shot">
+      <img src="screenshots/01-login.png" alt="Halaman login area admin">
+      <figcaption><span class="fig-no">Gambar 1.1</span> Halaman masuk area admin — cukup email dan kata sandi akun yang diberikan administrator.</figcaption>
+    </figure>
+    <h3>Langkah masuk</h3>
+    <ol class="steps">
+      <li>Buka peramban (Chrome, Edge, atau Firefox), lalu ketik alamat situs diikuti <code>/login</code>.</li>
+      <li>Isi kolom <span class="ui">Email</span> dengan email akun Anda dan kolom <span class="ui">Password</span> dengan kata sandi.</li>
+      <li>Centang kotak <span class="ui">Ingat saya</span> bila ingin tetap masuk di perangkat pribadi. Jangan centang pada komputer bersama.</li>
+      <li>Klik tombol <span class="ui">Masuk</span>. Jika berhasil, Anda langsung diarahkan ke dashboard <code>/admin</code>.</li>
+    </ol>
+    <h3>Langkah keluar</h3>
+    <ol class="steps">
+      <li>Perhatikan panel kiri area admin; di bagian paling bawah terdapat nama dan peran Anda.</li>
+      <li>Klik tombol <span class="ui">Keluar</span>. Sesi berakhir dan Anda kembali ke halaman publik.</li>
+      <li>Selalu keluar setelah selesai, terutama saat memakai perangkat bersama.</li>
+    </ol>
+
+    <h2>1.4 Matriks Hak Akses (RBAC)</h2>
+    <p>Sistem membagi pengguna menjadi tiga peran. Menu yang tidak menjadi hak sebuah peran tidak muncul di sidebar, dan alamat menu tersebut tetap ditolak sistem bila dibuka langsung.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:42%">Menu / Modul</th>
+            <th class="center">Super Admin</th>
+            <th class="center">Editor</th>
+            <th class="center">HR Manager</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Dashboard</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+          <tr><td>Navigasi</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center no">—</td></tr>
+          <tr><td>Halaman &amp; Section</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center no">—</td></tr>
+          <tr><td>Layanan</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center no">—</td></tr>
+          <tr><td>Portofolio</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center no">—</td></tr>
+          <tr><td>Pelanggan</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center no">—</td></tr>
+          <tr><td>Karir</td><td class="center yes">✓</td><td class="center no">—</td><td class="center yes">✓</td></tr>
+          <tr><td>Pesan (Kotak Masuk)</td><td class="center yes">✓</td><td class="center no">—</td><td class="center yes">✓</td></tr>
+          <tr><td>Pengaturan Situs</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center no">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h3><span class="pill navy">Super Admin</span></h3>
+        <p>Akses penuh ke seluruh modul. Peran ini juga yang mengelola akun pengguna dan menjadi penghubung dengan tim teknis.</p>
+      </div>
+      <div class="card">
+        <h3><span class="pill gold">Editor</span></h3>
+        <p>Mengurus seluruh konten situs: pengaturan, navigasi, halaman, layanan, portofolio, dan pelanggan.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="pill green">HR Manager</span></h3>
+      <p>Mengurus konten rekrutmen: lowongan karier serta pesan yang masuk dari formulir kontak pengunjung.</p>
+    </div>
+  </section>
+
+  <!-- ============ BAB 2 ============ -->
+  <section class="chapter">
+    <div class="chapter-banner">
+      <span class="chapter-chip">Bab 2</span>
+      <h1>Pengenalan Antarmuka Dashboard</h1>
+      <p class="chapter-desc">Mengenal bagian-bagian layar admin agar navigasi sehari-hari terasa familiar.</p>
+    </div>
+
+    <h2>2.1 Susunan Layar Admin</h2>
+    <p>Setiap halaman admin memiliki tiga area tetap yang sama:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:26%">Area</th><th>Isi dan fungsi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sidebar kiri</strong></td><td>Menu utama sesuai peran Anda, dengan penanda halaman yang sedang dibuka. Di bagian bawah terdapat nama, peran, dan tombol <span class="ui">Keluar</span>.</td></tr>
+          <tr><td><strong>Header atas</strong></td><td>Judul halaman aktif dan tautan <span class="ui">Lihat Situs</span> untuk membuka situs publik di tab yang sama.</td></tr>
+          <tr><td><strong>Area konten</strong></td><td>Formulir, tabel data, dan tombol aksi untuk halaman yang sedang dibuka.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="shot">
+      <img src="screenshots/02-dashboard-superadmin.png" alt="Dashboard Super Admin">
+      <figcaption><span class="fig-no">Gambar 2.1</span> Dashboard yang dilihat Super Admin — seluruh sembilan menu tampil di sidebar kiri.</figcaption>
+    </figure>
+
+    <h2>2.2 Kartu Statistik</h2>
+    <p>Dashboard menampilkan empat angka ringkas yang dihitung langsung dari data terkini:</p>
+    <div class="kpi">
+      <div class="kpi-box"><b>Layanan</b><span>Jumlah layanan tersimpan</span></div>
+      <div class="kpi-box"><b>Portofolio</b><span>Jumlah proyek tersimpan</span></div>
+      <div class="kpi-box"><b>Lowongan</b><span>Lowongan berstatus aktif</span></div>
+      <div class="kpi-box"><b>Pesan</b><span>Pesan belum dibaca</span></div>
+    </div>
+    <p>Angka pada kartu <strong>Pesan Belum Dibaca</strong> adalah pengingat paling penting: selama angkanya lebih dari nol, ada pengunjung yang menunggu ditindaklanjuti (lihat Bab 4).</p>
+
+    <h2>2.3 Pintasan Cepat</h2>
+    <p>Di bawah kartu statistik terdapat panel <span class="ui">Pintasan</span> berisi tombol <span class="ui">+ Layanan</span>, <span class="ui">+ Portofolio</span>, <span class="ui">+ Lowongan</span>, dan <span class="ui">Pengaturan Situs</span> untuk langsung membuka formulir penambahan data tanpa melewati daftar.</p>
+    <div class="note">
+      <span class="tag">Perlu diketahui</span>
+      <p>Panel pintasan tampil untuk semua peran, tetapi hak akses tetap berlaku. Bila tombol yang bukan wewenang Anda diklik (misalnya HR Manager menekan <span class="ui">+ Layanan</span>), sistem menampilkan halaman penolakan <em>403 Forbidden</em>. Gunakan sidebar sebagai panduan menu yang boleh Anda buka.</p>
+    </div>
+
+    <h2>2.4 Notifikasi Status</h2>
+    <p>Setelah menyimpan atau menghapus data, sistem selalu menampilkan pemberitahuan di bagian atas konten:</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Notifikasi hijau</h3>
+        <p>Pesan sukses, misalnya "Halaman diperbarui." Perubahan sudah tersimpan dan langsung berlaku.</p>
+      </div>
+      <div class="card">
+        <h3>Pesan merah pada formulir</h3>
+        <p>Ada isian yang belum memenuhi aturan (misalnya kolom wajib kosong atau berkas terlalu besar). Perbaiki isian yang ditandai lalu simpan kembali.</p>
+      </div>
+    </div>
+
+    <h2>2.5 Tampilan di Ponsel</h2>
+    <p>Area admin dapat dipakai dari ponsel. Pada layar kecil, sidebar disembunyikan dan diganti tombol <span class="ui">Menu</span> di header. Menekan tombol tersebut membuka daftar menu yang sama, lengkap dengan nama pengguna dan tombol keluar. Untuk pekerjaan mengedit konten yang panjang, tetap disarankan memakai komputer atau tablet.</p>
+  </section>
+
+  <!-- ============ BAB 3 ============ -->
+  <section class="chapter">
+    <div class="chapter-banner">
+      <span class="chapter-chip">Bab 3</span>
+      <h1>Panduan Role Editor &amp; Super Admin</h1>
+      <p class="chapter-desc">Mengelola seluruh konten situs: pengaturan, navigasi, halaman, layanan, portofolio, dan pelanggan.</p>
+    </div>
+
+    <h2>3.1 Tampilan Sidebar Editor</h2>
+    <p>Editor dan Super Admin memakai area kerja yang sama. Bedanya, sidebar Editor hanya menampilkan menu konten — menu <strong>Karir</strong> dan <strong>Pesan</strong> tidak muncul karena merupakan wewenang HR Manager.</p>
+    <figure class="shot">
+      <img src="screenshots/07-dashboard-editor.png" alt="Dashboard Editor dengan sidebar terbatas">
+      <figcaption><span class="fig-no">Gambar 3.1</span> Dashboard Editor — menu Karir dan Pesan tidak tampil; akses langsung ke alamatnya juga ditolak sistem.</figcaption>
+    </figure>
+
+    <h2>3.2 Pengaturan Situs</h2>
+    <p>Menu <span class="ui">Pengaturan</span> menyimpan identitas dan tampilan dasar situs. Perubahan di sini berdampak global — logo, warna, dan kontak berubah di seluruh halaman publik, jadi periksa ulang sebelum menyimpan.</p>
+    <figure class="shot">
+      <img src="screenshots/03-settings.png" alt="Halaman Pengaturan Situs">
+      <figcaption><span class="fig-no">Gambar 3.2</span> Pengaturan Situs — grup Identitas Situs di bagian atas, dilanjutkan Tampilan, Kontak, dan Media Sosial.</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Grup</th><th>Isian</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Identitas Situs</strong></td><td>Nama Situs (wajib), Tagline, Deskripsi, Logo (Light), Logo (Dark), Favicon, Teks Footer. Logo Light dipakai di latar terang, Logo Dark di latar gelap.</td></tr>
+          <tr><td><strong>Tampilan</strong></td><td>Warna Primary, Warna Secondary, Warna Background (pemilih warna), Font Heading, Font Body (nama font, contoh: <code>Plus Jakarta Sans</code>).</td></tr>
+          <tr><td><strong>Kontak</strong></td><td>Email, Telepon, Nomor WhatsApp, Alamat Kantor, Google Maps Embed URL.</td></tr>
+          <tr><td><strong>Media Sosial</strong></td><td>Instagram, LinkedIn, Facebook, YouTube — isi URL profil lengkap, contoh <code>https://instagram.com/durioindigo</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Langkah mengubah pengaturan</h3>
+    <ol class="steps">
+      <li>Buka menu <span class="ui">Pengaturan</span>, lalu ubah isian yang diperlukan.</li>
+      <li>Untuk mengganti logo atau favicon, klik <span class="ui">Choose File</span> dan pilih berkas gambar (maksimal 2 MB — lihat Bab 5).</li>
+      <li>Untuk Google Maps, buka Google Maps → <em>Share</em> → <em>Embed a map</em>, lalu tempelkan hanya alamat URL dari atribut <code>src</code> iframe — bukan seluruh kode iframe.</li>
+      <li>Klik <span class="ui">Simpan Pengaturan</span>, lalu periksa hasilnya lewat <span class="ui">Lihat Situs</span>.</li>
+    </ol>
+    <div class="note">
+      <span class="tag">Catatan</span>
+      <p>Mengganti logo atau favicon otomatis menghapus berkas lama dari penyimpanan. Simpan salinan berkas asli di komputer Anda sebelum mengganti, karena penghapusan tidak dapat dibatalkan dari area admin.</p>
+    </div>
+
+    <h2>3.3 Navigasi (Menu Situs)</h2>
+    <p>Menu <span class="ui">Navigasi</span> mengatur tautan pada header dan footer situs publik. Setiap baris menu memiliki label, URL tujuan, induk (untuk sub-menu), target, urutan, dan status aktif.</p>
+    <figure class="shot">
+      <img src="screenshots/04-navbar.png" alt="Halaman Kelola Navigasi">
+      <figcaption><span class="fig-no">Gambar 3.3</span> Kelola Navigasi — daftar menu di atas, formulir penambahan menu baru di bagian bawah.</figcaption>
+    </figure>
+    <h3>Menambah menu baru</h3>
+    <ol class="steps">
+      <li>Isi <span class="ui">Label</span> — teks yang tampil di menu, misalnya "Tentang".</li>
+      <li>Isi <span class="ui">URL</span> — alamat tujuan. Boleh path internal (contoh <code>/tentang</code>) atau URL lengkap (contoh <code>https://portal.durioindigo.co.id</code>).</li>
+      <li>Pilih <span class="ui">Induk</span> bila menu ini adalah sub-menu; biarkan "— Menu Utama —" untuk menu tingkat atas.</li>
+      <li>Pilih <span class="ui">Target</span>: <em>Tab sama</em> untuk halaman internal, <em>Tab baru</em> untuk situs eksternal.</li>
+      <li>Atur <span class="ui">Urutan</span> (angka kecil tampil lebih dulu), centang <span class="ui">Aktif</span>, lalu klik <span class="ui">Buat</span>.</li>
+    </ol>
+    <div class="note danger">
+      <span class="tag">Penting</span>
+      <p>Menu hanya mendukung <strong>dua tingkat</strong> (menu utama dan satu lapis sub-menu). Menu yang sudah memiliki sub-menu tidak dapat dijadikan anak menu lain. Menghapus menu induk ikut menghapus seluruh sub-menu di bawahnya.</p>
+    </div>
+
+    <h2>3.4 Halaman &amp; Section</h2>
+    <p>Menu <span class="ui">Halaman</span> mengelola halaman statis situs. Halaman bawaan (Tentang, Layanan, Portofolio, Karir, Kontak, dan Beranda) sudah tersedia; Anda dapat menambah halaman baru untuk kebutuhan lain, misalnya "Kebijakan Privasi".</p>
+    <figure class="shot">
+      <img src="screenshots/05-pages.png" alt="Daftar Halaman">
+      <figcaption><span class="fig-no">Gambar 3.4</span> Daftar Halaman — judul, slug, jumlah section, status terbit, dan tombol aksi.</figcaption>
+    </figure>
+    <h3>Membuat halaman baru</h3>
+    <ol class="steps">
+      <li>Klik <span class="ui">+ Tambah Halaman</span>, isi <span class="ui">Judul</span>; kolom <span class="ui">Slug</span> boleh dikosongkan dan akan terisi otomatis dari judul (huruf kecil, spasi menjadi tanda hubung).</li>
+      <li>Klik <span class="ui">Buat</span>. Anda langsung dibawa ke halaman <strong>Detail Halaman</strong>.</li>
+      <li>Lengkapi <span class="ui">Meta Title</span> dan <span class="ui">Meta Description</span> untuk kebutuhan mesin pencari, unggah <span class="ui">Banner</span> bila perlu (maks. 4 MB).</li>
+      <li>Centang <span class="ui">Published</span> agar halaman tampil di situs publik. Halaman baru terbit secara default; hilangkan centang untuk menyimpannya sebagai draf.</li>
+      <li>Klik <span class="ui">Simpan Halaman</span>.</li>
+    </ol>
+    <div class="card">
+      <h3>Aturan slug yang wajib dipahami</h3>
+      <ul>
+        <li>Slug harus unik — tidak boleh sama dengan halaman lain.</li>
+        <li>Slug dinormalisasi otomatis: <code>Profil_Baru</code> menjadi <code>profil-baru</code>.</li>
+        <li>Kata-kata yang dipakai sistem ditolak sebagai slug baru: <code>login</code>, <code>logout</code>, <code>admin</code>, <code>kontak</code>, <code>tentang</code>, <code>layanan</code>, <code>portofolio</code>, <code>karir</code>.</li>
+        <li>Halaman bawaan boleh mempertahankan slug aslinya saat disunting, tetapi tidak boleh memakai slug reserved milik halaman lain.</li>
+      </ul>
+    </div>
+
+    <h3>Mengelola section halaman</h3>
+    <p>Isi sebuah halaman disusun dari satu atau beberapa <strong>section</strong> (blok konten). Pada Detail Halaman, bagian bawah menampilkan daftar section beserta tombol <span class="ui">Tambah Section</span> serta aksi Edit/Hapus per baris.</p>
+    <figure class="shot">
+      <img src="screenshots/05b-section-edit.png" alt="Formulir edit section">
+      <figcaption><span class="fig-no">Gambar 3.5</span> Formulir edit section — key, judul, subjudul, konten, media, tombol aksi, urutan, dan status aktif.</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Isian</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td>Key Section</td><td>Penanda jenis section untuk keperluan tampilan (contoh: <code>hero</code>, <code>content</code>). Isi dengan kata singkat tanpa spasi.</td></tr>
+          <tr><td>Judul / Subjudul</td><td>Teks utama dan pendukung pada section.</td></tr>
+          <tr><td>Konten</td><td>Isi paragraf panjang section.</td></tr>
+          <tr><td>Media</td><td>Gambar pendukung, maksimal 4 MB. Mengganti media otomatis menghapus berkas lama.</td></tr>
+          <tr><td>Teks Tombol / URL Tombol</td><td>Tombol ajakan pada section, misalnya "Hubungi Kami" menuju <code>/kontak</code>. Kosongkan bila tidak perlu tombol.</td></tr>
+          <tr><td>Urutan / Aktif</td><td>Menentukan posisi tampil (angka kecil lebih atas) dan apakah section ditampilkan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Klik <span class="ui">Simpan Section</span> pada formulir untuk menyimpan. Untuk kembali tanpa mengubah, gunakan tautan <span class="ui">Kembali</span>.</p>
+    <div class="note danger">
+      <span class="tag">Peringatan</span>
+      <p>Menghapus halaman akan menghapus seluruh section di dalamnya beserta berkas gambar section tersebut secara permanen. Tidak ada keranjang sampah — pastikan sebelum menekan <span class="ui">Hapus</span>.</p>
+    </div>
+
+    <h2>3.5 Layanan</h2>
+    <p>Menu <span class="ui">Layanan</span> mengelola daftar jasa yang ditawarkan perusahaan. Setiap layanan memiliki judul, slug, deskripsi singkat dan lengkap, thumbnail, penanda unggulan, urutan, serta status aktif.</p>
+    <figure class="shot">
+      <img src="screenshots/06-services-portfolios.png" alt="Halaman Manajemen Layanan">
+      <figcaption><span class="fig-no">Gambar 3.6</span> Manajemen Layanan — tabel data dengan tombol <span class="ui">+ Tambah Layanan</span> di atas.</figcaption>
+    </figure>
+    <h3>Langkah menambah layanan</h3>
+    <ol class="steps">
+      <li>Klik <span class="ui">+ Tambah Layanan</span>, isi <span class="ui">Judul</span>. Slug boleh dikosongkan (otomatis dari judul).</li>
+      <li>Isi <span class="ui">Deskripsi Singkat</span> untuk kartu layanan dan <span class="ui">Deskripsi Lengkap</span> untuk halaman detail.</li>
+      <li>Unggah <span class="ui">Thumbnail</span> (maks. 4 MB), atur <span class="ui">Urutan</span>.</li>
+      <li>Centang <span class="ui">Unggulan</span> bila layanan ingin ditonjolkan di beranda, dan pastikan <span class="ui">Aktif</span> tercentang agar tampil di situs.</li>
+      <li>Klik <span class="ui">Simpan</span>. Gunakan <span class="ui">Edit</span>/<span class="ui">Hapus</span> pada tabel untuk perubahan berikutnya.</li>
+    </ol>
+    <div class="note info">
+      <span class="tag">Info</span>
+      <p>Menghapus layanan tidak menghapus portofolio yang terkait — relasinya hanya dikosongkan. Portofolio tersebut tetap ada dan dapat dihubungkan ke layanan lain kapan saja.</p>
+    </div>
+
+    <h2>3.6 Portofolio &amp; Pelanggan</h2>
+    <p>Menu <span class="ui">Portofolio</span> menampilkan proyek-proyek yang pernah dikerjakan. Setiap proyek dapat dihubungkan ke satu layanan, diberi kategori, nama klien, ringkasan, deskripsi lengkap, URL proyek, tanggal selesai, thumbnail, penanda unggulan, urutan, dan status aktif.</p>
+    <figure class="shot">
+      <img src="screenshots/06b-portfolios.png" alt="Halaman Manajemen Portofolio">
+      <figcaption><span class="fig-no">Gambar 3.7</span> Manajemen Portofolio — tombol <span class="ui">Kelola Pelanggan</span> tersedia di kanan atas.</figcaption>
+    </figure>
+    <h3>Menambah portofolio</h3>
+    <ol class="steps">
+      <li>Klik <span class="ui">+ Tambah Portofolio</span>, isi <span class="ui">Judul</span> dan pilih <span class="ui">Layanan</span> terkait (opsional).</li>
+      <li>Lengkapi <span class="ui">Kategori</span>, <span class="ui">Nama Klien</span>, <span class="ui">Ringkasan</span>, dan <span class="ui">Deskripsi Lengkap</span>.</li>
+      <li>Isi <span class="ui">URL Proyek</span> (bila ada) dan <span class="ui">Tanggal Selesai</span>.</li>
+      <li>Unggah <span class="ui">Thumbnail</span> (maks. 4 MB), atur urutan, centang <span class="ui">Unggulan</span> dan <span class="ui">Aktif</span>.</li>
+      <li>Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <h3>Mengelola pelanggan</h3>
+    <p>Klik <span class="ui">Kelola Pelanggan</span> dari halaman Portofolio untuk membuka daftar klien yang ditampilkan di situs (logo dan tautan). Isian per pelanggan: <span class="ui">Nama Perusahaan</span>, <span class="ui">Path/URL Logo</span>, <span class="ui">Website</span>, <span class="ui">Urutan</span>, dan <span class="ui">Aktif</span>.</p>
+    <div class="note">
+      <span class="tag">Catatan</span>
+      <p>Kolom <span class="ui">Path/URL Logo</span> menerima <em>alamat</em> gambar, bukan unggahan berkas — isi dengan URL lengkap (contoh <code>https://...</code>) atau path berkas yang sudah tersedia di penyimpanan situs. Menghapus pelanggan akan menghapus berkas logonya bila berkas berada di penyimpanan internal.</p>
+    </div>
+  </section>
+
+  <!-- ============ BAB 4 ============ -->
+  <section class="chapter">
+    <div class="chapter-banner">
+      <span class="chapter-chip">Bab 4</span>
+      <h1>Panduan Role HR Manager &amp; Super Admin</h1>
+      <p class="chapter-desc">Mengelola lowongan karier dan menindaklanjuti pesan yang masuk dari pengunjung situs.</p>
+    </div>
+
+    <h2>4.1 Memahami Sidebar HR Manager</h2>
+    <p>HR Manager melihat sidebar yang lebih ringkas: <strong>Dashboard</strong>, <strong>Karir</strong>, dan <strong>Pesan</strong>. Menu konten seperti Halaman, Layanan, dan Pengaturan bukan wewenang peran ini sehingga tidak ditampilkan dan alamatnya ditolak sistem.</p>
+
+    <h2>4.2 Manajemen Karir</h2>
+    <p>Menu <span class="ui">Karir</span> mengelola lowongan yang tampil di halaman publik <code>/karir</code>. Tabel menampilkan judul, departemen, lokasi, tipe, deadline, status, dan aksi.</p>
+    <figure class="shot">
+      <img src="screenshots/08-careers-hrmanager.png" alt="Halaman manajemen karir HR Manager">
+      <figcaption><span class="fig-no">Gambar 4.1</span> Manajemen Karir — daftar lowongan beserta status dan tombol <span class="ui">+ Tambah Lowongan</span>.</figcaption>
+    </figure>
+    <h3>Menambah lowongan</h3>
+    <ol class="steps">
+      <li>Klik <span class="ui">+ Tambah Lowongan</span>, isi <span class="ui">Judul</span> posisi; <span class="ui">Slug</span> boleh dikosongkan.</li>
+      <li>Isi <span class="ui">Departemen</span> dan <span class="ui">Lokasi</span> kerja.</li>
+      <li>Pilih <span class="ui">Tipe</span>: Full-time, Part-time, Contract, Internship, atau Freelance.</li>
+      <li>Lengkapi <span class="ui">Rentang Gaji</span> (opsional), <span class="ui">Deskripsi</span>, <span class="ui">Persyaratan</span>, dan <span class="ui">Benefit</span>.</li>
+      <li>Tentukan jalur lamaran: <span class="ui">Email Lamaran</span> dan/atau <span class="ui">URL Lamaran</span>.</li>
+      <li>Isi <span class="ui">Deadline</span>, pastikan <span class="ui">Aktif</span> tercentang, lalu klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <div class="note">
+      <span class="tag">Catatan</span>
+      <p>Hanya lowongan berstatus <strong>Aktif</strong> yang ditampilkan ke pengunjung. Setelah deadline terlewat, segera nonaktifkan atau hapus lowongan agar halaman karier tetap rapi. Sistem mencatat akun pembuat setiap lowongan untuk keperluan jejak audit.</p>
+    </div>
+
+    <h2>4.3 Kotak Masuk Pesan</h2>
+    <p>Menu <span class="ui">Pesan</span> berisi semua kiriman dari formulir <strong>Hubungi Kami</strong> di situs publik. Setiap pesan memiliki status, isi, serta kolom <span class="ui">Catatan Admin</span> untuk catatan tindak lanjut internal.</p>
+    <figure class="shot">
+      <img src="screenshots/09-messages-hrmanager.png" alt="Kotak masuk pesan HR Manager">
+      <figcaption><span class="fig-no">Gambar 4.2</span> Kotak Masuk Pesan — daftar pesan pengunjung dengan status dan formulir tindak lanjut.</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:26%">Status</th><th>Arti dan kapan dipakai</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill gold">unread</span></td><td>Pesan baru yang belum dibaca. Angka pada kartu dashboard dihitung dari status ini.</td></tr>
+          <tr><td><span class="pill gray">read</span></td><td>Sudah dibaca dan sedang ditinjau.</td></tr>
+          <tr><td><span class="pill green">replied</span></td><td>Sudah dibalas. Saat status ini dipilih pertama kali, sistem otomatis mencatat waktu balasan.</td></tr>
+          <tr><td><span class="pill navy">archived</span></td><td>Sudah selesai/diarsipkan dan tidak perlu ditindaklanjuti lagi.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Alur kerja yang disarankan</h3>
+    <ol class="steps">
+      <li>Buka menu <span class="ui">Pesan</span> dan mulai dari pesan berstatus <em>unread</em>.</li>
+      <li>Baca isi pesan, lalu ubah status menjadi <em>read</em> jika masih perlu ditinjau.</li>
+      <li>Balas pengunjung melalui email (gunakan alamat pengirim pada pesan) — sistem tidak mengirim email otomatis.</li>
+      <li>Setelah dibalas, ubah status menjadi <em>replied</em>, tulis ringkasan tindakan di <span class="ui">Catatan Admin</span>, lalu klik <span class="ui">Simpan</span>.</li>
+      <li>Setelah urusan selesai, ubah status menjadi <em>archived</em>.</li>
+    </ol>
+    <div class="note info">
+      <span class="tag">Tips</span>
+      <p>Periksa kotak masuk setiap hari kerja. Formulir kontak publik dibatasi 5 kiriman per menit per alamat IP, jadi pesan yang masuk bisa berasal dari calon klien maupun pelamar — teruskan ke departemen terkait bila bukan wewenang HR.</p>
+    </div>
+  </section>
+
+  <!-- ============ BAB 5 ============ -->
+  <section class="chapter">
+    <div class="chapter-banner">
+      <span class="chapter-chip">Bab 5</span>
+      <h1>Aturan Sistem &amp; Guardrails</h1>
+      <p class="chapter-desc">Batas teknis yang perlu dipatuhi agar pekerjaan berjalan lancar dan data tetap aman.</p>
+    </div>
+
+    <h2>5.1 Batas Ukuran Unggahan Berkas</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:44%">Jenis berkas</th><th style="width:22%">Ukuran maksimal</th><th>Lokasi unggah</th></tr></thead>
+        <tbody>
+          <tr><td>Logo (Light), Logo (Dark), Favicon</td><td><strong>2 MB</strong></td><td>Pengaturan Situs</td></tr>
+          <tr><td>Banner halaman</td><td><strong>4 MB</strong></td><td>Detail Halaman</td></tr>
+          <tr><td>Media section</td><td><strong>4 MB</strong></td><td>Formulir section</td></tr>
+          <tr><td>Thumbnail layanan dan portofolio</td><td><strong>4 MB</strong></td><td>Formulir Layanan / Portofolio</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Gunakan format gambar standar (JPG, PNG, atau WebP). Berkas yang melebihi batas akan ditolak dengan pesan kesalahan di formulir. Sebelum mengunggah, kompres gambar agar situs tetap cepat — sebagai acuan, lebar 1200–1600 piksel cukup untuk sebagian besar kebutuhan.</p>
+
+    <h2>5.2 Batas Percobaan Masuk dan Formulir Kontak</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Login — 6 percobaan/menit</h3>
+        <p>Lebih dari 6 kali gagal masuk dalam satu menit dari alamat IP yang sama akan diblokir sementara. Tunggu sekitar satu menit lalu coba lagi dengan kata sandi yang benar.</p>
+      </div>
+      <div class="card">
+        <h3>Form kontak — 5 kiriman/menit</h3>
+        <p>Formulir publik membatasi 5 pengiriman per menit per alamat IP untuk mencegah spam. Jika muncul penolakan, tunggu sejenak lalu kirim ulang.</p>
+      </div>
+    </div>
+    <p>Setiap formulir admin dilindungi token keamanan sesi (CSRF). Bila halaman dibiarkan terbuka terlalu lama hingga sesi kedaluwarsa, penyimpanan bisa ditolak — muat ulang halaman lalu isi kembali formulir.</p>
+
+    <h2>5.3 Konsekuensi Penghapusan Data</h2>
+    <p>Beberapa penghapusan berdampak berantai. Pahami tabel berikut sebelum menekan tombol <span class="ui">Hapus</span>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:36%">Tindakan</th><th>Yang ikut terhapus / berubah</th></tr></thead>
+        <tbody>
+          <tr><td>Hapus halaman</td><td>Seluruh section halaman beserta media section dan banner — permanen.</td></tr>
+          <tr><td>Hapus menu induk</td><td>Semua sub-menu di bawahnya ikut terhapus.</td></tr>
+          <tr><td>Ganti logo / media / thumbnail</td><td>Berkas lama otomatis dihapus dari penyimpanan.</td></tr>
+          <tr><td>Hapus pelanggan</td><td>Berkas logo pelanggan (jika tersimpan di sistem) ikut dihapus.</td></tr>
+          <tr><td>Hapus layanan</td><td>Portofolio terkait <em>tidak</em> terhapus; kolom relasi layanan menjadi kosong.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note danger">
+      <span class="tag">Peringatan</span>
+      <p>Tidak ada fitur keranjang sampah atau pembatalan. Ajukan pencadangan (backup) ke tim teknis sebelum melakukan perubahan besar, seperti menghapus halaman atau mengganti banyak gambar sekaligus.</p>
+    </div>
+
+    <h2>5.4 Memeriksa Hasil di Situs Publik</h2>
+    <p>Setelah menyimpan perubahan, klik <span class="ui">Lihat Situs</span> di header admin dan muat ulang halaman untuk memastikan tampilan sesuai harapan. Perubahan yang tidak dicentang <em>Published</em>/<em>Aktif</em> tidak akan tampil bagi pengunjung.</p>
+    <figure class="shot">
+      <img src="screenshots/10-public-home.png" alt="Beranda situs publik">
+      <figcaption><span class="fig-no">Gambar 5.1</span> Beranda situs publik — hasil akhir konten yang dikelola melalui area admin.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/10b-contact.png" alt="Formulir kontak publik">
+      <figcaption><span class="fig-no">Gambar 5.2</span> Formulir Hubungi Kami — setiap kiriman masuk ke menu Pesan dan dihitung pada kartu "Pesan Belum Dibaca".</figcaption>
+    </figure>
+
+    <h2>5.5 Kebiasaan Perawatan Konten</h2>
+    <div class="card">
+      <h3>Rutinitas yang disarankan</h3>
+      <ul>
+        <li><strong>Harian (HR):</strong> periksa pesan masuk dan tindak lanjuti statusnya.</li>
+        <li><strong>Mingguan:</strong> periksa lowongan yang mendekati deadline; nonaktifkan yang sudah lewat.</li>
+        <li><strong>Bulanan:</strong> tinjau portofolio dan layanan — perbarui proyek baru, arsipkan yang tidak relevan.</li>
+        <li><strong>Sebelum perubahan besar:</strong> minta backup basis data dan folder unggahan ke tim teknis.</li>
+        <li><strong>Setelah bekerja:</strong> selalu klik <span class="ui">Keluar</span>, terutama di komputer bersama.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <span class="tag">Jika terjadi masalah</span>
+      <p>Catat halaman yang bermasalah, langkah yang dilakukan, dan pesan kesalahan yang muncul (bila ada), lalu hubungi administrator sistem atau tim IT PT. Durio Indigo. Jangan mencoba memperbaiki melalui basis data secara langsung.</p>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing">
+    <div class="chapter-banner">
+      <span class="chapter-chip">Penutup</span>
+      <h1>Panduan Selesai</h1>
+      <p class="chapter-desc">Dokumen ini mencakup seluruh menu area admin CMS v1.0. Simpan salinan PDF di tempat yang mudah diakses tim Anda.</p>
+    </div>
+    <p class="lead">Dengan mengikuti bab sesuai peran masing-masing, seluruh konten situs Company Profile PT. Durio Indigo dapat dikelola secara mandiri, aman, dan konsisten.</p>
+    <div class="card">
+      <h3>Ringkasan tanggung jawab per peran</h3>
+      <ul>
+        <li><span class="pill navy">Super Admin</span> — seluruh modul, akun pengguna, dan koordinasi dengan tim teknis.</li>
+        <li><span class="pill gold">Editor</span> — identitas situs, navigasi, halaman, layanan, portofolio, dan pelanggan.</li>
+        <li><span class="pill green">HR Manager</span> — lowongan karier dan kotak masuk pesan pengunjung.</li>
+      </ul>
+    </div>
+    <div class="signature">
+      <div>
+        <strong>PT. Durio Indigo</strong><br>
+        Company Profile CMS — Panduan Pengguna v1.0<br>
+        Desember 2026
+      </div>
+      <div style="text-align:right;">
+        Dokumen internal<br>
+        Dilarang menyebarkan tanpa izin<br>
+        © 2026 PT. Durio Indigo
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

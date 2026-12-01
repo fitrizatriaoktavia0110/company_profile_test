@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda | PT. Durio Indigo')
+@section('title', $page->meta_title ?? 'Beranda | PT. Durio Indigo')
+@if ($page?->meta_description || $siteSettings->site_description)
+    @section('meta_description', $page?->meta_description ?? $siteSettings->site_description)
+@endif
 
 @section('content')
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
@@ -25,10 +28,10 @@
                   <span class="font-normal text-on-primary/90 text-headline-sm uppercase tracking-wide">Company </span>
                   <span class="font-extrabold text-[#EFD071] text-headline-sm uppercase tracking-wide">Profile</span>
                 </div>
-                <h1 class="font-display-xl text-display-xl text-on-primary leading-tight font-extrabold mt-1 mb-space-sm">Take your business to the next level.</h1>
+                <h1 class="font-display-xl text-display-xl text-on-primary leading-tight font-extrabold mt-1 mb-space-sm">{{ $hero?->title ?? 'Take your business to the next level.' }}</h1>
                 <!-- Thin Accent Line -->
                 <div class="w-24 h-1 bg-[#EFD071] mb-space-md"></div>
-                <p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed mb-space-xl max-w-xl">Kami membangun ERP, aplikasi web, dan aplikasi mobile untuk perkebunan, pendidikan, pemerintahan, dan bisnis.</p>
+                <p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed mb-space-xl max-w-xl">{{ $hero?->subtitle ?? 'Kami membangun ERP, aplikasi web, dan aplikasi mobile untuk perkebunan, pendidikan, pemerintahan, dan bisnis.' }}</p>
                 <!-- Buttons Row -->
               </div>
               <!-- Right Logo Showcase: Crisp & Clean Brand Mark -->
@@ -85,96 +88,25 @@
             </div>
             <!-- 3x2 Grid of Cards with Bold Flat Illustration Icons -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
-              <!-- Card 1: ERP Developer -->
-              <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-                <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
-                  <svg class="w-10 h-10" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <rect fill="#333A6E" height="28" rx="2" width="40" x="4" y="6"></rect>
-                    <rect fill="#7CC4E6" height="20" width="32" x="8" y="10"></rect>
-                    <path d="M14 16H22V24H14V16Z" fill="#EFD071"></path>
-                    <path d="M26 16H34V19H26V16Z" fill="white"></path>
-                    <path d="M26 21H34V24H26V21Z" fill="white"></path>
-                    <rect fill="#333A6E" height="6" width="8" x="20" y="34"></rect>
-                    <rect fill="#333A6E" height="3" rx="1.5" width="20" x="14" y="40"></rect>
-                  </svg>
+              @foreach ($services as $service)
+                @php
+                    $icon = [
+                        'erp-developer' => 'database',
+                        'mobile-app-developer' => 'smartphone',
+                        'managed-service' => 'dns',
+                        'it-consulting' => 'lightbulb',
+                        'web-developer' => 'code',
+                        'hosting-security' => 'shield',
+                    ][$service->slug] ?? 'widgets';
+                @endphp
+                <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
+                  <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
+                    <span class="material-symbols-outlined text-[40px]">{{ $icon }}</span>
+                  </div>
+                  <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">{{ $service->title }}</h3>
+                  <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">{{ $service->short_description }}</p>
                 </div>
-                <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">ERP Developer</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Produk utama kami adalah memberikan layanan sistem operasi berskala besar (erp) untuk perusahaan-perusahaan multinasional di Indonesia.</p>
-              </div>
-              <!-- Card 2: Mobile App Developer -->
-              <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-                <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
-                  <svg class="w-10 h-10" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <rect fill="#333A6E" height="40" rx="3" width="24" x="12" y="4"></rect>
-                    <rect fill="#F2F4FA" height="28" width="18" x="15" y="9"></rect>
-                    <circle cx="24" cy="40" fill="white" r="1.5"></circle>
-                    <circle cx="24" cy="22" fill="#7CC4E6" r="5"></circle>
-                    <path d="M24 14V17M24 27V30M16 22H19M29 22H32" stroke="#EFD071" stroke-linecap="round" stroke-width="2.5"></path>
-                  </svg>
-                </div>
-                <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">Mobile App Developer</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Membangun aplikasi mobile Android dan iOS native sesuai ide dan kebutuhan alur bisnis Anda.</p>
-              </div>
-              <!-- Card 3: Web Developer -->
-              <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-                <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
-                  <svg class="w-10 h-10" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <rect fill="#333A6E" height="32" rx="3" width="40" x="4" y="8"></rect>
-                    <rect fill="#7CC4E6" height="9" width="40" x="4" y="8"></rect>
-                    <circle cx="9" cy="12.5" fill="#EFD071" r="1.5"></circle>
-                    <circle cx="14" cy="12.5" fill="white" r="1.5"></circle>
-                    <circle cx="19" cy="12.5" fill="white" r="1.5"></circle>
-                    <path d="M16 26L12 30L16 34" stroke="#EFD071" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-                    <path d="M32 26L36 30L32 34" stroke="#EFD071" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-                    <path d="M26 24L22 36" stroke="white" stroke-linecap="round" stroke-width="2"></path>
-                  </svg>
-                </div>
-                <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">Web Developer</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Pengembangan aplikasi berbasis website terintegrasi API modern dan sistem informasi korporat.</p>
-              </div>
-              <!-- Card 4: Managed Service -->
-              <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-                <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
-                  <svg class="w-10 h-10" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <rect fill="#333A6E" height="12" rx="2" width="36" x="6" y="6"></rect>
-                    <rect fill="#333A6E" height="12" rx="2" width="36" x="6" y="22"></rect>
-                    <circle cx="12" cy="12" fill="#7CC4E6" r="2"></circle>
-                    <circle cx="12" cy="28" fill="#EFD071" r="2"></circle>
-                    <path d="M18 12H36" stroke="white" stroke-linecap="round" stroke-width="2"></path>
-                    <path d="M18 28H36" stroke="white" stroke-linecap="round" stroke-width="2"></path>
-                    <path d="M16 38L24 42L32 38" stroke="#333A6E" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
-                  </svg>
-                </div>
-                <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">Managed Service</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Dukungan pengelolaan, pengawasan, serta perawatan performa infrastruktur IT dan server berkala.</p>
-              </div>
-              <!-- Card 5: IT Consulting -->
-              <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-                <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
-                  <svg class="w-10 h-10" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="24" cy="20" fill="#7CC4E6" r="14"></circle>
-                    <path d="M24 10C18.477 10 14 14.477 14 20C14 23.5 15.8 26.5 18.5 28.3V32H29.5V28.3C32.2 26.5 34 23.5 34 20C34 14.477 29.523 10 24 10Z" fill="#333A6E"></path>
-                    <rect fill="#EFD071" height="4" rx="1" width="8" x="20" y="34"></rect>
-                    <path d="M24 15V23M21 19H27" stroke="white" stroke-linecap="round" stroke-width="2.5"></path>
-                  </svg>
-                </div>
-                <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">IT Consulting</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Konsultasi arsitektur sistem IT, pra-implementasi, mitigasi risiko hingga deployment akhir.</p>
-              </div>
-              <!-- Card 6: Hosting & Security -->
-              <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-                <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
-                  <svg class="w-10 h-10" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 18C12 11.3726 17.3726 6 24 6C30.6274 6 36 11.3726 36 18V22H12V18Z" fill="#7CC4E6"></path>
-                    <rect fill="#333A6E" height="22" rx="3" width="32" x="8" y="20"></rect>
-                    <circle cx="24" cy="29" fill="#EFD071" r="3"></circle>
-                    <rect fill="#EFD071" height="6" width="3" x="22.5" y="31"></rect>
-                    <path d="M16 18V20M32 18V20" stroke="white" stroke-linecap="round" stroke-width="3"></path>
-                  </svg>
-                </div>
-                <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">Hosting &amp; Security</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Layanan hosting Windows dan Linux Server, intranet perusahaan, SSL, dan keamanan data.</p>
-              </div>
+              @endforeach
             </div>
           </div>
         </section>
