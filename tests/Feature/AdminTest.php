@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\NavItem;
 use App\Models\Page;
+use App\Models\PageSection;
 use App\Models\Service;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -156,6 +158,73 @@ class AdminTest extends TestCase
 
         $this->assertDatabaseCount('site_settings', 1);
         $this->assertDatabaseHas('site_settings', ['id' => 1, 'site_name' => 'Durio Uji 2']);
+    }
+
+    public function test_site_setting_colors_render_on_public_home_and_reject_invalid_hex(): void
+    {
+        SiteSetting::updateOrCreate(['id' => 1], [
+            'site_name' => 'Durio Warna',
+            'primary_color' => '#112233',
+            'secondary_color' => '#445566',
+            'background_color' => '#fefefe',
+        ]);
+
+        $this->get('/')->assertOk()
+            ->assertSee('--color-primary: #112233;', false)
+            ->assertSee('--color-primary-container: #112233;', false)
+            ->assertSee('--color-secondary-container: #445566;', false)
+            ->assertSee('--color-surface: #fefefe;', false);
+
+        $superAdmin = $this->user('Super Admin');
+        $this->actingAs($superAdmin)
+            ->put('/admin/settings', ['site_name' => 'Durio', 'primary_color' => '#12345'])
+            ->assertSessionHasErrors('primary_color');
+    }
+
+    public function test_visual_editor_access_is_limited_to_editor_and_super_admin(): void
+    {
+        $this->actingAs($this->user('HR Manager'))->get('/admin/visual-editor')->assertForbidden();
+        $this->actingAs($this->user('Editor'))->get('/admin/visual-editor')->assertOk();
+        $this->actingAs($this->user('Super Admin'))->get('/admin/visual-editor')->assertOk();
+    }
+
+    public function test_visual_editor_save_persists_section_layout_and_theme(): void
+    {
+        $page = Page::create(['title' => 'Beranda', 'slug' => 'beranda', 'is_published' => true]);
+        $section = PageSection::create([
+            'page_id' => $page->id,
+            'section_key' => 'cta',
+            'title' => 'Judul Lama',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($this->user('Editor'))->post('/admin/visual-editor/save', [
+            'page_id' => $page->id,
+            'sections' => [[
+                'id' => $section->id,
+                'title' => 'Judul Baru',
+                'subtitle' => 'Sub Baru',
+                'sort_order' => 5,
+                'is_active' => '1',
+                'icon' => 'cloud',
+                'layout_variant' => 'centered',
+            ]],
+            'primary_color' => '#112233',
+            'border_radius' => 'rounded-2xl',
+            'header_style' => 'static',
+        ])->assertRedirect(route('admin.visual-editor.index', ['page' => 'beranda']));
+
+        $section->refresh();
+        $this->assertSame('Judul Baru', $section->title);
+        $this->assertSame(5, $section->sort_order);
+        $this->assertSame('cloud', $section->extra_data['icon']);
+        $this->assertSame('centered', $section->extra_data['layout_variant']);
+
+        $settings = SiteSetting::first();
+        $this->assertSame('#112233', $settings->primary_color);
+        $this->assertSame('rounded-2xl', $settings->border_radius);
+        $this->assertSame('static', $settings->header_style);
     }
 
     public function test_nav_parent_must_be_top_level_without_children(): void

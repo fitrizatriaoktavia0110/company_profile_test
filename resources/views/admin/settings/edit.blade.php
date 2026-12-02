@@ -27,8 +27,13 @@
             <x-admin.input name="primary_color" label="Warna Primary" type="color" :value="$settings->primary_color" />
             <x-admin.input name="secondary_color" label="Warna Secondary" type="color" :value="$settings->secondary_color" />
             <x-admin.input name="background_color" label="Warna Background" type="color" :value="$settings->background_color" />
-            <x-admin.input name="font_heading" label="Font Heading" :value="$settings->font_heading" />
-            <x-admin.input name="font_body" label="Font Body" :value="$settings->font_body" />
+            <p class="md:col-span-2 font-body-sm text-body-sm text-on-surface-variant">Warna default perusahaan: Primary #2c3364, Secondary #efd071, Background #ffffff. Perubahan warna langsung berlaku di situs publik setelah disimpan.</p>
+            <x-admin.input name="font_heading" label="Font Heading" :value="$settings->font_heading" placeholder="Plus Jakarta Sans" />
+            <x-admin.input name="font_body" label="Font Body" :value="$settings->font_body" placeholder="Plus Jakarta Sans" />
+            <x-admin.select name="border_radius" label="Gaya Sudut (Border Radius)" :selected="$settings->border_radius ?: 'rounded-md'"
+                :options="['sharp' => 'Sharp (tanpa sudut)', 'rounded-md' => 'Rounded MD (sedang)', 'rounded-2xl' => 'Rounded 2XL (sangat bulat)']" />
+            <x-admin.select name="header_style" label="Gaya Header" :selected="$settings->header_style ?: 'sticky'"
+                :options="['sticky' => 'Sticky (menempel saat scroll)', 'static' => 'Static (ikut ter-scroll)']" />
         </div>
 
         <div class="rounded-2xl bg-surface-container-lowest p-space-xl shadow-xs grid grid-cols-1 md:grid-cols-2 gap-space-md">

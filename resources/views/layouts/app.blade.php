@@ -1,6 +1,15 @@
 {{-- Kerangka bersama hasil pemisahan head, navbar, dan footer dari durio-indigo/index.html. --}}
 @php
     $logo = asset($siteSettings->logo_light ?: 'assets/images/durioLogo.png');
+    $headingFont = $siteSettings->font_heading ?: 'Plus Jakarta Sans';
+    $bodyFont = $siteSettings->font_body ?: 'Plus Jakarta Sans';
+    $headerStyle = $siteSettings->header_style ?: 'sticky';
+    $radiusScale = [
+        'sharp' => ['0rem', '0rem', '0rem', '0rem', '0rem', '0rem', '0rem'],
+        'rounded-md' => ['0.125rem', '0.25rem', '0.375rem', '0.5rem', '0.75rem', '1rem', '1.5rem'],
+        'rounded-2xl' => ['0.375rem', '0.5rem', '0.75rem', '1rem', '1.5rem', '2rem', '2.5rem'],
+    ][$siteSettings->border_radius ?: 'rounded-md'];
+    $radiusNames = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -13,11 +22,45 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
+    @foreach (array_unique([$headingFont, $bodyFont]) as $font)
+        @if ($font !== 'Plus Jakarta Sans')
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ str_replace(' ', '+', $font) }}:wght@400;600;700;800&amp;display=swap">
+        @endif
+    @endforeach
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        :root {
+            --color-primary: {{ $siteSettings->primary_color ?: '#2c3364' }};
+            --color-primary-container: {{ $siteSettings->primary_color ?: '#333a6e' }};
+            --color-secondary-container: {{ $siteSettings->secondary_color ?: '#efd071' }};
+            --color-surface: {{ $siteSettings->background_color ?: '#ffffff' }};
+            --font-headline-sm: '{{ $headingFont }}', sans-serif;
+            --font-headline-md: '{{ $headingFont }}', sans-serif;
+            --font-headline-lg: '{{ $headingFont }}', sans-serif;
+            --font-display-xl: '{{ $headingFont }}', sans-serif;
+            --font-category-eyebrow: '{{ $headingFont }}', sans-serif;
+            --font-body-sm: '{{ $bodyFont }}', sans-serif;
+            --font-body-md: '{{ $bodyFont }}', sans-serif;
+            --font-body-lg: '{{ $bodyFont }}', sans-serif;
+            --font-label-sm: '{{ $bodyFont }}', sans-serif;
+            --font-label-md: '{{ $bodyFont }}', sans-serif;
+            @foreach ($radiusNames as $i => $name)
+                --radius-{{ $name }}: {{ $radiusScale[$i] }};
+            @endforeach
+        }
+        body[data-header="static"] main { padding-top: 0 !important; }
+        /* Varian tata letak section; JS visual editor hanya mengganti atribut data-layout. */
+        [data-section][data-layout="centered"] .ve-row { flex-direction: column; align-items: center; text-align: center; }
+        [data-section="visi-misi"][data-layout="centered"] .ve-vm-grid { display: flex; flex-direction: column; }
+        [data-section="culture"][data-layout="grid-2"] .ve-culture-planet { display: none; }
+        [data-section="culture"][data-layout="grid-2"] .ve-culture-col { grid-column: span 6; }
+        [data-section="csr"][data-layout="centered"] .ve-csr-body { columns: 1; max-width: 48rem; margin-inline: auto; }
+        [data-section="csr"][data-layout="grid-3"] .ve-csr-body { columns: 3; }
+    </style>
   </head>
-  <body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
-<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md border-b border-[#E1E4ED]/70">
+  <body data-header="{{ $headerStyle }}" class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+<header class="{{ $headerStyle === 'static' ? 'relative' : 'fixed top-0 left-0 right-0' }} z-50 bg-surface-container-lowest/80 backdrop-blur-md border-b border-[#E1E4ED]/70">
       <div class="h-[72px] max-w-[1440px] mx-auto px-margin flex items-center justify-between">
         <div class="flex items-center gap-space-sm">
           <a class="flex items-center" href="{{ url('/') }}">

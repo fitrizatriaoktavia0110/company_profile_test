@@ -6,6 +6,7 @@
 @endif
 
 @section('content')
+@php $yogya = $page?->sections->keyBy('section_key')['yogyakarta'] ?? null; @endphp
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full">
         <!-- PITA 1: ATAS (HITAM / NAVY GELAP #0B0F14, TINGGI ~160px) -->
@@ -46,22 +47,24 @@
                 </div>
               </div>
               <!-- Kolom 2: Sentra Rekayasa (Yogyakarta) -->
-              <div class="lg:col-span-4 bg-secondary-fixed-dim/20 rounded-xl p-space-xl flex flex-col justify-between backdrop-blur-xs">
+              @if (!$yogya || $yogya->is_active)
+              <div class="lg:col-span-4 bg-secondary-fixed-dim/20 rounded-xl p-space-xl flex flex-col justify-between backdrop-blur-xs" data-section="yogyakarta" data-layout="{{ $yogya->extra_data['layout_variant'] ?? 'default' }}">
                 <div>
-                  <div class="inline-block bg-tertiary text-on-tertiary-container px-space-md py-1 rounded-xs font-category-eyebrow text-category-eyebrow tracking-widest uppercase mb-space-md shadow-xs">Sentra Rekayasa</div>
-                  <h2 class="font-headline-lg text-headline-lg font-bold text-primary-container mb-space-sm tracking-tight">Yogyakarta</h2>
+                  <div class="inline-block bg-tertiary text-on-tertiary-container px-space-md py-1 rounded-xs font-category-eyebrow text-category-eyebrow tracking-widest uppercase mb-space-md shadow-xs" data-section-subtitle>{{ $yogya?->subtitle ?: 'Sentra Rekayasa' }}</div>
+                  <h2 class="font-headline-lg text-headline-lg font-bold text-primary-container mb-space-sm tracking-tight" data-section-title>{{ $yogya?->title ?: 'Yogyakarta' }}</h2>
                   <div class="flex items-start gap-space-sm text-primary-container/90 mb-space-lg">
                     <span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5">apartment</span>
-                    <p class="font-body-md text-body-md leading-relaxed font-semibold">Jl. Krangan No.44<br>Cokrodiningratan, Kec. Jetis<br>Kota Yogyakarta, Daerah Istimewa Yogyakarta 55233</p>
+                    <p class="font-body-md text-body-md leading-relaxed font-semibold whitespace-pre-line">{{ $yogya?->content ?: "Jl. Krangan No.44\nCokrodiningratan, Kec. Jetis\nKota Yogyakarta, Daerah Istimewa Yogyakarta 55233" }}</p>
                   </div>
                 </div>
                 <div class="pt-space-md flex flex-col gap-space-sm">
                   <div class="flex items-center gap-space-sm text-primary-container">
                     <span class="material-symbols-outlined shrink-0 text-primary-container">call</span>
-                    <span class="font-label-md text-label-md font-bold tracking-wide">0274 2800276</span>
+                    <span class="font-label-md text-label-md font-bold tracking-wide">{{ $yogya->extra_data['phone'] ?? '0274 2800276' }}</span>
                   </div>
                 </div>
               </div>
+              @endif
               <!-- Kolom 3: Hubungi Langsung (Aksi) -->
               <div class="lg:col-span-4 bg-surface-container-lowest/90 rounded-xl p-space-xl flex flex-col justify-between shadow-md">
                 <div>

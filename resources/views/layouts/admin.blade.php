@@ -15,6 +15,7 @@
         ['admin.dashboard', 'Dashboard', 'admin.dashboard', null],
         ['admin.navbar.index', 'Navigasi', 'admin.navbar.*', ['Editor']],
         ['admin.pages.index', 'Halaman', 'admin.pages.*', ['Editor']],
+        ['admin.visual-editor.index', 'Visual Editor', 'admin.visual-editor.*', ['Editor']],
         ['admin.services.index', 'Layanan', 'admin.services.*', ['Editor']],
         ['admin.portfolios.index', 'Portofolio', 'admin.portfolios.*', ['Editor']],
         ['admin.customers.index', 'Pelanggan', 'admin.customers.*', ['Editor']],

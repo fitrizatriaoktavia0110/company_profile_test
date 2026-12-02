@@ -6,6 +6,7 @@
 @endif
 
 @section('content')
+@php $cta = $page?->sections->keyBy('section_key')['cta'] ?? null; @endphp
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full">
         <!-- ==================== 1. HERO SECTION (COVER BROSUR EXACT) ==================== -->
@@ -17,26 +18,26 @@
           </div>
           <!-- Solid Chevron V Divider (#EFD071) cutting dynamically between photo & navy -->
           <div class="absolute top-[260px] left-0 right-0 w-full h-[150px] pointer-events-none z-10" style="filter: drop-shadow(0px 8px 16px rgba(44, 51, 100, 0.20));">
-            <div class="w-full h-full bg-[#EFD071]" style="clip-path: polygon(0 0, 52% 85%, 100% 12%, 100% 100%, 0 100%);"></div>
+            <div class="w-full h-full bg-secondary-container" style="clip-path: polygon(0 0, 52% 85%, 100% 12%, 100% 100%, 0 100%);"></div>
           </div>
           <!-- Solid Navy Bottom Container with Content (Clear from yellow cut) -->
-          <div class="relative z-20 w-full bg-[#333A6E] pt-6 pb-12 mt-auto">
+          <div class="relative z-20 w-full bg-primary-container pt-6 pb-12 mt-auto">
             <div class="max-w-[1440px] mx-auto px-margin flex flex-col lg:flex-row items-center justify-between gap-space-lg">
               <!-- Left Content Area -->
               <div class="flex flex-col max-w-2xl text-on-primary">
                 <div class="mb-space-xs">
                   <span class="font-normal text-on-primary/90 text-headline-sm uppercase tracking-wide">Company </span>
-                  <span class="font-extrabold text-[#EFD071] text-headline-sm uppercase tracking-wide">Profile</span>
+                  <span class="font-extrabold text-secondary-container text-headline-sm uppercase tracking-wide">Profile</span>
                 </div>
                 <h1 class="font-display-xl text-display-xl text-on-primary leading-tight font-extrabold mt-1 mb-space-sm">{{ $hero?->title ?? 'Take your business to the next level.' }}</h1>
                 <!-- Thin Accent Line -->
-                <div class="w-24 h-1 bg-[#EFD071] mb-space-md"></div>
+                <div class="w-24 h-1 bg-secondary-container mb-space-md"></div>
                 <p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed mb-space-xl max-w-xl">{{ $hero?->subtitle ?? 'Kami membangun ERP, aplikasi web, dan aplikasi mobile untuk perkebunan, pendidikan, pemerintahan, dan bisnis.' }}</p>
                 <!-- Buttons Row -->
               </div>
               <!-- Right Logo Showcase: Crisp & Clean Brand Mark -->
               <div class="flex items-center justify-center lg:justify-end w-full lg:w-auto pr-4">
-                <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-2xl flex items-center justify-center w-auto border-4 border-[#EFD071]/20">
+                <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-2xl flex items-center justify-center w-auto border-4 border-secondary-container/20">
                   <img alt="Official Logo PT Durio Indigo" class="h-20 w-auto object-contain max-w-[320px]" src="{{ asset('assets/images/durioLogo.png') }}">
                 </div>
               </div>
@@ -52,7 +53,7 @@
                 <div class="relative w-full h-[460px] rounded-xl overflow-hidden shadow-xl bg-surface-container">
                   <img alt="Candid overhead team looking at screens" class="w-full h-full object-cover filter grayscale" src="{{ asset('assets/images/team-home.jpg') }}">
                   <!-- Angled Yellow Accent Strip with Bold Motto -->
-                  <div class="absolute -bottom-2 -left-2 right-0 bg-[#EFD071] py-4 px-8 text-primary shadow-lg transform -rotate-2" style="clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%);">
+                  <div class="absolute -bottom-2 -left-2 right-0 bg-secondary-container py-4 px-8 text-primary shadow-lg transform -rotate-2" style="clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%);">
                     <span class="font-headline-sm text-headline-sm font-extrabold uppercase tracking-tight block text-primary">We care about your happiness!</span>
                   </div>
                 </div>
@@ -61,7 +62,7 @@
               <div class="lg:col-span-6 flex flex-col justify-center">
                 <span class="font-category-eyebrow text-category-eyebrow text-primary uppercase tracking-widest mb-space-xs block font-extrabold">01 — TENTANG KAMI</span>
                 <h2 class="font-headline-lg text-headline-lg text-primary font-bold mb-space-xs">We care about your happiness!</h2>
-                <div class="w-20 h-1 bg-[#EFD071] mb-space-lg"></div>
+                <div class="w-20 h-1 bg-secondary-container mb-space-lg"></div>
                 <div class="space-y-space-md text-on-surface-variant font-body-md text-body-md leading-relaxed">
                   <p>Awal support di beberapa perusahaan yang bergerak di bidang perkebunan di wilayah Sumatera, karena kebutuhan semakin meningkat menjadi tantangan untuk PT. Durio Indigo memenuhi kebutuhan tersebut.</p>
                   <p>Dengan diresmikan PT. Durio Indigo pada tanggal 20 Maret 2010 di Medan, maka perusahaan ini semakin berkembang dengan meluncurkan berbagai produk aplikasi / program yang dikemas untuk berbagai kebutuhan industri, korporate, pendidikan, retail, edukasi dan pemerintahan.</p>
@@ -84,24 +85,15 @@
             <div class="flex flex-col mb-space-xl">
               <span class="font-category-eyebrow text-category-eyebrow text-primary uppercase tracking-widest mb-space-xs font-extrabold"> 02 — LAYANAN </span>
               <h2 class="font-headline-lg text-headline-lg text-primary font-bold mb-space-xs">Layanan Kami</h2>
-              <div class="w-16 h-1 bg-[#EFD071]"></div>
+              <div class="w-16 h-1 bg-secondary-container"></div>
             </div>
             <!-- 3x2 Grid of Cards with Bold Flat Illustration Icons -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
               @foreach ($services as $service)
-                @php
-                    $icon = [
-                        'erp-developer' => 'database',
-                        'mobile-app-developer' => 'smartphone',
-                        'managed-service' => 'dns',
-                        'it-consulting' => 'lightbulb',
-                        'web-developer' => 'code',
-                        'hosting-security' => 'shield',
-                    ][$service->slug] ?? 'widgets';
-                @endphp
+                @php $icon = $service->icon ?: 'widgets'; @endphp
                 <div class="bg-white p-space-xl rounded-lg shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-                  <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-[#333A6E]">
-                    <span class="material-symbols-outlined text-[40px]">{{ $icon }}</span>
+                  <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-primary-container">
+                    <x-icon :name="$icon" class="h-10 w-10" />
                   </div>
                   <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">{{ $service->title }}</h3>
                   <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">{{ $service->short_description }}</p>
@@ -125,7 +117,7 @@
                     </svg>
                   </div>
                   <div>
-                    <span class="font-category-eyebrow text-category-eyebrow text-[#EFD071] uppercase tracking-widest block font-extrabold">PRODUK UNGGULAN</span>
+                    <span class="font-category-eyebrow text-category-eyebrow text-secondary-container uppercase tracking-widest block font-extrabold">PRODUK UNGGULAN</span>
                     <span class="font-body-sm text-body-sm text-surface-variant font-medium">Enterprise Resource Planning</span>
                   </div>
                 </div>
@@ -181,10 +173,10 @@
                   <div class="absolute inset-8 bg-[#7CC4E6]/15 blur-3xl rounded-full" aria-hidden="true"></div>
                   <div class="relative rounded-2xl border border-white/15 bg-[#202641] p-2 shadow-[0_28px_80px_-28px_rgba(0,0,0,0.75)]">
                     <div class="overflow-hidden rounded-xl border border-white/10 bg-[#2A3055]">
-                      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-[#333A6E] border-b border-white/10">
+                      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-primary-container border-b border-white/10">
                         <div class="flex items-center gap-2 shrink-0" aria-hidden="true">
                           <span class="w-2.5 h-2.5 rounded-full bg-[#E77575]"></span>
-                          <span class="w-2.5 h-2.5 rounded-full bg-[#EFD071]"></span>
+                          <span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
                           <span class="w-2.5 h-2.5 rounded-full bg-[#76B98A]"></span>
                         </div>
                         <span class="min-w-0 flex-1 truncate text-center font-label-sm text-[10px] sm:text-label-sm font-bold tracking-wide text-white/75">SIP — REKAP HARIAN KEBUN</span>
@@ -221,7 +213,7 @@
                             </div>
                             <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[9px] font-semibold text-white/60">Hari ini</span>
                           </div>
-                          <div class="rounded-xl border border-white/10 bg-[#333A6E]/60 p-3">
+                          <div class="rounded-xl border border-white/10 bg-primary-container/60 p-3">
                             <div class="flex items-center justify-between gap-2">
                               <span class="text-[10px] sm:text-[11px] font-bold text-white/75">Trend Panen TBS</span>
                               <span class="text-[9px] sm:text-[10px] text-[#9CC3A8] font-bold">Blok A–D</span>
@@ -254,7 +246,7 @@
                             <div class="grid grid-cols-4 gap-2 px-3 py-3 border-b border-white/5 text-white/85">
                               <span>Divisi 2</span>
                               <span>C-08</span>
-                              <span class="text-[#EFD071]">Proses</span>
+                              <span class="text-secondary-container">Proses</span>
                               <span class="text-right">DT-07</span>
                             </div>
                             <div class="grid grid-cols-4 gap-2 px-3 py-3 text-white/85">
@@ -278,21 +270,23 @@
           </div>
         </section>
         <!-- ==================== 5. BANNER CTA ==================== -->
-        <section class="relative w-full bg-[#333A6E] overflow-hidden py-space-xl">
+        @if (!$cta || $cta->is_active)
+        <section class="relative w-full bg-primary-container overflow-hidden py-space-xl" data-section="cta" data-layout="{{ $cta->extra_data['layout_variant'] ?? 'default' }}">
           <!-- Diagonal Yellow Chevron Cutting the Right Side (#EFD071) -->
-          <div class="absolute top-0 right-0 bottom-0 w-1/3 bg-[#EFD071] hidden md:block" style="clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);"></div>
-          <div class="relative z-10 max-w-[1440px] mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg">
+          <div class="absolute top-0 right-0 bottom-0 w-1/3 bg-secondary-container hidden md:block" style="clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);"></div>
+          <div class="relative z-10 max-w-[1440px] mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg ve-row">
             <!-- Left: CTA Text -->
             <div class="flex flex-col">
-              <h2 class="font-headline-lg text-headline-lg text-white font-extrabold tracking-tight">Punya ide aplikasi? Mari diskusikan.</h2>
-              <p class="font-body-md text-body-md text-surface-container-high mt-1">Konsultasikan blueprint kebutuhan transformasi teknologi perusahaan Anda bersama tim spesialis kami.</p>
+              <h2 class="font-headline-lg text-headline-lg text-white font-extrabold tracking-tight" data-section-title>{{ $cta?->title ?: 'Punya ide aplikasi? Mari diskusikan.' }}</h2>
+              <p class="font-body-md text-body-md text-surface-container-high mt-1" data-section-subtitle>{{ $cta?->subtitle ?: 'Konsultasikan blueprint kebutuhan transformasi teknologi perusahaan Anda bersama tim spesialis kami.' }}</p>
             </div>
             <!-- Right: Solid Yellow CTA Button with Navy Text -->
             <div class="shrink-0">
-              <a class="inline-flex items-center justify-center px-space-2xl py-space-md bg-[#EFD071] hover:bg-[#E3C25E] text-[#333A6E] font-label-md text-label-md font-extrabold uppercase rounded-lg shadow-[0px_4px_0px_#C9A100] transition-all transform hover:-translate-y-0.5" href="{{ url('/kontak') }}">Hubungi Kami</a>
+              <a class="inline-flex items-center justify-center px-space-2xl py-space-md bg-secondary-container hover:bg-secondary-fixed-dim text-primary-container font-label-md text-label-md font-extrabold uppercase rounded-lg shadow-[0px_4px_0px_#C9A100] transition-all transform hover:-translate-y-0.5" href="{{ url($cta?->button_url ?: '/kontak') }}" data-section-button>{{ $cta?->button_text ?: 'Hubungi Kami' }}</a>
             </div>
           </div>
         </section>
+        @endif
       </div>
     </main>
 @endsection

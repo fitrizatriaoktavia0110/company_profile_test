@@ -58,6 +58,7 @@ class ServiceController extends Controller
             'slug' => ['required', 'string', 'max:150', Rule::unique('services', 'slug')->ignore($service?->id)],
             'short_description' => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
+            'icon' => ['nullable', 'string', 'max:100'],
             'thumbnail' => ['nullable', 'image', 'max:4096'],
             'sort_order' => ['nullable', 'integer'],
         ]);

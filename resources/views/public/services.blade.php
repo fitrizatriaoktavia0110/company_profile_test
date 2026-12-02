@@ -6,6 +6,7 @@
 @endif
 
 @section('content')
+@php $cta = $page?->sections->keyBy('section_key')['cta'] ?? null; @endphp
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full">
         <!-- 1. PAGE HEADER DENGAN CHEVRON CUT KUNING -->
@@ -33,19 +34,10 @@
           <div class="max-w-[1440px] mx-auto px-margin">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl">
               @foreach ($services as $service)
-                @php
-                    $icon = [
-                        'erp-developer' => 'database',
-                        'mobile-app-developer' => 'smartphone',
-                        'managed-service' => 'dns',
-                        'it-consulting' => 'lightbulb',
-                        'web-developer' => 'code',
-                        'hosting-security' => 'shield',
-                    ][$service->slug] ?? 'widgets';
-                @endphp
+                @php $icon = $service->icon ?: 'widgets'; @endphp
                 <div class="group bg-surface-container-lowest rounded-xl p-space-xl shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row items-start gap-space-lg">
                   <div class="w-28 h-28 shrink-0 rounded-lg bg-surface-container-low flex items-center justify-center p-space-sm text-primary-container">
-                    <span class="material-symbols-outlined text-[64px]">{{ $icon }}</span>
+                    <x-icon :name="$icon" class="h-16 w-16" />
                   </div>
                   <div class="flex-1">
                     <div class="flex items-center gap-space-xs mb-space-xs">
@@ -62,24 +54,26 @@
         <!-- 3. BANNER CTA DENGAN AKSEN CHEVRON KUNING MIRING -->
         <section class="w-full pb-space-2xl bg-surface">
           <div class="max-w-[1440px] mx-auto px-margin">
-            <div class="relative w-full bg-primary-container text-on-primary rounded-xl overflow-hidden shadow-xl">
+            @if (!$cta || $cta->is_active)
+            <div class="relative w-full bg-primary-container text-on-primary rounded-xl overflow-hidden shadow-xl" data-section="cta" data-layout="{{ $cta->extra_data['layout_variant'] ?? 'default' }}">
               <!-- Slanted Yellow Chevron Cut on Right -->
               <div class="absolute right-0 top-0 bottom-0 w-72 lg:w-96 bg-secondary-container pointer-events-none transform -skew-x-12 translate-x-16 z-0"></div>
               <div class="absolute right-36 top-0 bottom-0 w-16 bg-surface-container-lowest/10 pointer-events-none transform -skew-x-12 translate-x-8 z-0"></div>
-              <div class="relative z-10 px-space-xl py-space-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-xl">
+              <div class="relative z-10 px-space-xl py-space-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-xl ve-row">
                 <div class="max-w-2xl">
-                  <h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight mb-space-sm">Butuh Solusi Khusus Sesuai Alur Bisnis Anda?</h2>
-                  <p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed">Kami siap mendiskusikan kebutuhan arsitektur dan rancang bangun sistem bersama tim konsultan kami.</p>
+                  <h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight mb-space-sm" data-section-title>{{ $cta?->title ?: 'Butuh Solusi Khusus Sesuai Alur Bisnis Anda?' }}</h2>
+                  <p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed" data-section-subtitle>{{ $cta?->subtitle ?: 'Kami siap mendiskusikan kebutuhan arsitektur dan rancang bangun sistem bersama tim konsultan kami.' }}</p>
                 </div>
                 <!-- Solid Yellow CTA Button with Navy Text -->
                 <div class="shrink-0">
-                  <a class="inline-flex items-center justify-center px-space-xl py-space-md bg-secondary-container hover:bg-secondary-fixed-dim text-primary-container font-label-md text-label-md font-bold uppercase rounded-lg shadow-[0px_4px_0px_#C9A100] transition-all transform hover:-translate-y-0.5" href="{{ url('/kontak') }}">
-                    Hubungi Kami
+                  <a class="inline-flex items-center justify-center px-space-xl py-space-md bg-secondary-container hover:bg-secondary-fixed-dim text-primary-container font-label-md text-label-md font-bold uppercase rounded-lg shadow-[0px_4px_0px_#C9A100] transition-all transform hover:-translate-y-0.5" href="{{ url($cta?->button_url ?: '/kontak') }}" data-section-button>
+                    {{ $cta?->button_text ?: 'Hubungi Kami' }}
                     <span class="material-symbols-outlined ml-space-xs text-[20px]">arrow_forward</span>
                   </a>
                 </div>
               </div>
             </div>
+            @endif
           </div>
         </section>
       </div>

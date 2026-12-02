@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\PortfolioCustomerController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\Admin\VisualEditorController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Public\PageController;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +38,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
         Route::get('settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SiteSettingController::class, 'update'])->name('settings.update');
+
+        Route::get('visual-editor', [VisualEditorController::class, 'index'])->name('visual-editor.index');
+        Route::post('visual-editor/save', [VisualEditorController::class, 'save'])->name('visual-editor.save');
 
         Route::resource('pages', PageContentController::class)->except(['show', 'create']);
         Route::post('pages/{page}/sections', [PageContentController::class, 'storeSection'])->name('pages.sections.store');

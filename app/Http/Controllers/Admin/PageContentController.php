@@ -124,10 +124,19 @@ class PageContentController extends Controller
             'button_text' => ['nullable', 'string', 'max:100'],
             'button_url' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer'],
+            'extra_data.icon' => ['nullable', 'string', 'max:100'],
+            'extra_data.layout_variant' => ['nullable', 'in:default,image-left,image-right,centered,grid-2,grid-3'],
         ]);
         unset($data['media_url']);
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
         $data['is_active'] = $request->boolean('is_active');
+
+        $extra = $section?->extra_data ?? [];
+        if ($request->has('extra_data')) {
+            $extra['icon'] = $request->input('extra_data.icon') ?: null;
+            $extra['layout_variant'] = $request->input('extra_data.layout_variant') ?: 'default';
+        }
+        $data['extra_data'] = $extra ?: null;
 
         if ($file = $request->file('media_url')) {
             if ($section?->media_url) {
