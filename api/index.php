@@ -19,4 +19,11 @@ $app = require_once __DIR__.'/../bootstrap/app.php';
 
 $app->useStoragePath($storage);
 
+// Package/service manifest cache juga harus writable; /var/task read-only.
+$bootstrapCache = '/tmp/bootstrap/cache';
+if (!is_dir($bootstrapCache)) {
+    mkdir($bootstrapCache, 0777, true);
+}
+$app->useBootstrapPath('/tmp/bootstrap');
+
 $app->handleRequest(Request::capture());

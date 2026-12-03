@@ -60,8 +60,9 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA') === 'aiven' ? base_path('certs/aiven-tls-stub.pem') : env('MYSQL_ATTR_SSL_CA'),
+                Mysql::ATTR_SSL_VERIFY_SERVER_CERT => env('MYSQL_ATTR_SSL_CA') ? env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true) : null,
+            ], fn ($value) => $value !== null && $value !== '') : [],
         ],
 
         'mariadb' => [

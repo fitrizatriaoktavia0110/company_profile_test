@@ -30,3 +30,6 @@ Thumbs.db
 /.qoder
 /.agents
 /skills-lock.json
+
+.vercel
+.env*

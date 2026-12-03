@@ -5,6 +5,6 @@
 /tests
 /vendor
 /node_modules
-/.env
-/.env.example
+/.env*
 /phpunit.xml
+/bootstrap/cache
