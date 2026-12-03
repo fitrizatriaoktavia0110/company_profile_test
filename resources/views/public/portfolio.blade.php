@@ -14,15 +14,15 @@
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full selection:bg-secondary-container selection:text-primary">
         <!-- 1. PAGE HEADER -->
-        <section class="relative bg-tertiary text-on-primary py-space-2xl overflow-hidden">
+        <section class="relative bg-tertiary text-on-primary py-space-2xl overflow-hidden" data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}">
           <!-- Glowing Soft Blue Podium Accent from Brochure -->
           <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[850px] h-[260px] bg-tertiary-fixed-dim/20 rounded-pill blur-3xl pointer-events-none"></div>
           <div class="absolute top-0 right-0 w-96 h-96 bg-primary-container/40 rounded-pill blur-3xl pointer-events-none"></div>
           <div class="relative max-w-[1280px] mx-auto px-margin flex flex-col items-center text-center">
             <span class="font-category-eyebrow text-category-eyebrow text-secondary-container uppercase tracking-widest mb-space-sm">Portfolio &amp; Solutions</span>
-            <h1 class="font-display-xl text-display-xl tracking-tight text-on-primary font-extrabold uppercase">{{ $hero?->title ?? 'OUR PRODUCTS' }}</h1>
+            <h1 class="font-display-xl text-display-xl tracking-tight text-on-primary font-extrabold uppercase" data-section-title>{{ $hero?->title ?? 'OUR PRODUCTS' }}</h1>
             <div class="w-20 h-1.5 bg-secondary-container mt-space-md mb-space-lg rounded-pill"></div>
-            <p class="font-body-lg text-body-lg text-surface-container-high max-w-2xl">{{ $hero?->subtitle ?? 'Solusi platform perangkat lunak kelas enterprise yang dirancang khusus untuk efisiensi operasional terintegrasi, skalabilitas data, dan transformasi digital menyeluruh.' }}</p>
+            <p class="font-body-lg text-body-lg text-surface-container-high max-w-2xl" data-section-subtitle>{{ $hero?->subtitle ?? 'Solusi platform perangkat lunak kelas enterprise yang dirancang khusus untuk efisiensi operasional terintegrasi, skalabilitas data, dan transformasi digital menyeluruh.' }}</p>
             <!-- Technical Filter Tabs -->
             <div class="mt-space-xl flex flex-wrap items-center justify-center gap-space-sm">
               <span class="px-space-md py-space-xs rounded-xs bg-surface-container-lowest text-primary font-label-md text-label-md">Semua Solusi</span>

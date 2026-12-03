@@ -10,7 +10,7 @@
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full">
         <!-- ==================== 1. HERO SECTION (COVER BROSUR EXACT) ==================== -->
-        <section class="relative w-full h-[680px] bg-primary overflow-hidden flex flex-col justify-between">
+        <section class="relative w-full h-[680px] bg-primary overflow-hidden flex flex-col justify-between" data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}">
           <!-- Top Image Container with High Contrast Grayscale -->
           <div class="relative w-full h-[380px] overflow-hidden">
             <img alt="Overhead grayscale monochrome photo of modern workspace desk with laptop, glasses, and mouse" class="w-full h-full object-cover filter grayscale contrast-125 brightness-90" src="{{ asset('assets/images/workspace-home-about.jpg') }}">
@@ -29,10 +29,10 @@
                   <span class="font-normal text-on-primary/90 text-headline-sm uppercase tracking-wide">Company </span>
                   <span class="font-extrabold text-secondary-container text-headline-sm uppercase tracking-wide">Profile</span>
                 </div>
-                <h1 class="font-display-xl text-display-xl text-on-primary leading-tight font-extrabold mt-1 mb-space-sm">{{ $hero?->title ?? 'Take your business to the next level.' }}</h1>
+                <h1 class="font-display-xl text-display-xl text-on-primary leading-tight font-extrabold mt-1 mb-space-sm" data-section-title>{{ $hero?->title ?? 'Take your business to the next level.' }}</h1>
                 <!-- Thin Accent Line -->
                 <div class="w-24 h-1 bg-secondary-container mb-space-md"></div>
-                <p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed mb-space-xl max-w-xl">{{ $hero?->subtitle ?? 'Kami membangun ERP, aplikasi web, dan aplikasi mobile untuk perkebunan, pendidikan, pemerintahan, dan bisnis.' }}</p>
+                <p class="font-body-lg text-body-lg text-surface-container-high leading-relaxed mb-space-xl max-w-xl" data-section-subtitle>{{ $hero?->subtitle ?? 'Kami membangun ERP, aplikasi web, dan aplikasi mobile untuk perkebunan, pendidikan, pemerintahan, dan bisnis.' }}</p>
                 <!-- Buttons Row -->
               </div>
               <!-- Right Logo Showcase: Crisp & Clean Brand Mark -->

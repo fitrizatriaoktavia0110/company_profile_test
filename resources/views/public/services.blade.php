@@ -10,7 +10,7 @@
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full">
         <!-- 1. PAGE HEADER DENGAN CHEVRON CUT KUNING -->
-        <section class="relative w-full bg-primary-container text-on-primary overflow-hidden">
+        <section class="relative w-full bg-primary-container text-on-primary overflow-hidden" data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}">
           <!-- Diagonal Chevron Accent Pattern (Right side) -->
           <div class="absolute -right-20 top-0 bottom-0 w-80 lg:w-[480px] bg-secondary-container pointer-events-none transform -skew-x-12 translate-x-12 z-0 opacity-95"></div>
           <div class="absolute -right-8 top-0 bottom-0 w-24 pointer-events-none transform -skew-x-12 translate-x-6 z-0"></div>
@@ -22,11 +22,11 @@
               <span class="text-secondary-container font-bold">{{ $hero?->title ?? 'Layanan Kami' }}</span>
             </nav>
             <!-- Main Title -->
-            <h1 class="font-display-xl text-display-xl text-on-primary tracking-tight max-w-3xl mb-space-sm">{{ $hero?->title ?? 'Our Services / Layanan Kami' }}</h1>
+            <h1 class="font-display-xl text-display-xl text-on-primary tracking-tight max-w-3xl mb-space-sm" data-section-title>{{ $hero?->title ?? 'Our Services / Layanan Kami' }}</h1>
             <!-- Short Accent Bar -->
             <div class="w-20 h-1.5 bg-secondary-container rounded-pill mb-space-lg"></div>
             <!-- Authentic Brochure Lead Paragraph -->
-            <p class="font-body-lg text-body-lg text-surface-container-high max-w-3xl leading-relaxed">{{ $hero?->subtitle ?? 'PT. Durio Indigo ada dua tipe services, yaitu service produk yang telah kami buat (Simply Information Plantation, Sekolahku, Addku, dll) serta produk custom sesuai dengan pesanan Anda (Absensi, Smartcity, dll).' }}</p>
+            <p class="font-body-lg text-body-lg text-surface-container-high max-w-3xl leading-relaxed" data-section-subtitle>{{ $hero?->subtitle ?? 'PT. Durio Indigo ada dua tipe services, yaitu service produk yang telah kami buat (Simply Information Plantation, Sekolahku, Addku, dll) serta produk custom sesuai dengan pesanan Anda (Absensi, Smartcity, dll).' }}</p>
           </div>
         </section>
         <!-- 2. ENAM BLOK LAYANAN UTAMA (GRID 2x3) -->

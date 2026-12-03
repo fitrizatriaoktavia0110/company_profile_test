@@ -10,14 +10,14 @@
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full">
         <!-- PITA 1: ATAS (HITAM / NAVY GELAP #0B0F14, TINGGI ~160px) -->
-        <section class="w-full bg-tertiary text-on-tertiary flex items-center min-h-[160px] py-space-xl">
+        <section class="w-full bg-tertiary text-on-tertiary flex items-center min-h-[160px] py-space-xl" data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}">
           <div class="max-w-[1440px] w-full mx-auto px-margin flex flex-col justify-center">
             <div class="flex flex-col items-start">
               <div class="relative inline-block pb-space-xs">
-                <h1 class="font-display-xl text-display-xl uppercase tracking-tight text-on-tertiary leading-none font-extrabold">{{ $hero?->title ?? 'Contact Us' }}</h1>
+                <h1 class="font-display-xl text-display-xl uppercase tracking-tight text-on-tertiary leading-none font-extrabold" data-section-title>{{ $hero?->title ?? 'Contact Us' }}</h1>
                 <div class="absolute left-0 bottom-0 w-36 h-[5px] bg-secondary-container rounded-pill"></div>
               </div>
-              <p class="font-body-lg text-body-lg text-surface-container-high mt-space-sm max-w-3xl">{{ $hero?->subtitle ?? 'Hubungi tim kami untuk konsultasi arsitektur sistem dan pengembangan perangkat lunak.' }}</p>
+              <p class="font-body-lg text-body-lg text-surface-container-high mt-space-sm max-w-3xl" data-section-subtitle>{{ $hero?->subtitle ?? 'Hubungi tim kami untuk konsultasi arsitektur sistem dan pengembangan perangkat lunak.' }}</p>
             </div>
           </div>
         </section>

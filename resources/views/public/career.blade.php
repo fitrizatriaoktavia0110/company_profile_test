@@ -11,6 +11,7 @@
         <!-- Hero Section with Collaborative Tech Team Overhead Visual and Deep Navy Overlay -->
         <section
           class="relative w-full overflow-hidden bg-primary-container text-on-primary"
+          data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}"
         >
           <!-- Background Image Layer -->
           <div
@@ -44,11 +45,13 @@
             <div class="max-w-3xl">
               <h1
                 class="font-display-xl text-display-xl text-on-primary tracking-tight mb-space-md font-extrabold"
+                data-section-title
               >
                 {{ $hero?->title ?? 'Karir & Kolaborasi' }}
               </h1>
               <p
                 class="font-headline-sm text-headline-sm text-surface-container-high font-normal leading-relaxed mb-space-lg"
+                data-section-subtitle
               >
                 {{ $hero?->subtitle ?? 'Bergabunglah bersama tim rekayasa perangkat lunak dan solusi enterprise kami di Medan. Bangun ekosistem teknologi yang menggerakkan industri strategis Nusantara.' }}
               </p>

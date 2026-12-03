@@ -15,7 +15,7 @@
 <main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]">
       <div class="flex flex-col w-full">
         <!-- 1. PAGE HEADER -->
-        <section class="relative w-full bg-primary-container overflow-hidden min-h-[320px] flex items-center">
+        <section class="relative w-full bg-primary-container overflow-hidden min-h-[320px] flex items-center" data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}">
           <!-- Grayscale Background Photo with Gradient Mask -->
           <div class="absolute inset-0 z-0">
             <img alt="Overhead grayscale monochrome photo of corporate office workspace" class="w-full h-full object-cover filter grayscale contrast-125 opacity-25" src="{{ asset('assets/images/workspace-home-about.jpg') }}">
@@ -34,7 +34,7 @@
               <span class="text-white/40">/</span>
               <span class="text-white">Tentang</span>
             </nav>
-            <h1 class="font-display-xl text-display-xl text-on-primary font-extrabold tracking-tight">{{ $hero?->title ?? 'Tentang Kami' }}</h1>
+            <h1 class="font-display-xl text-display-xl text-on-primary font-extrabold tracking-tight" data-section-title>{{ $hero?->title ?? 'Tentang Kami' }}</h1>
             <div class="w-24 h-1.5 bg-secondary-container mt-space-sm rounded-pill"></div>
           </div>
         </section>

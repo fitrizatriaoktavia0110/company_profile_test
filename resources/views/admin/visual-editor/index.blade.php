@@ -55,7 +55,7 @@
             </div>
 
             @forelse ($page?->sections ?? [] as $i => $section)
-                <div class="rounded-2xl bg-surface-container-lowest p-space-md shadow-xs">
+                <div class="rounded-2xl bg-surface-container-lowest p-space-md shadow-xs" data-ve-card="{{ $section->section_key }}">
                     <input type="hidden" name="sections[{{ $i }}][id]" value="{{ $section->id }}">
                     <div class="mb-space-sm flex items-center justify-between gap-space-sm">
                         <h3 class="font-label-md text-label-md font-bold uppercase tracking-wide text-primary">{{ $section->section_key }}</h3>
@@ -108,6 +108,7 @@
                     <button type="button" data-ve-view="desktop" class="rounded-md px-space-md py-space-xs font-label-sm text-label-sm font-bold bg-primary-container text-secondary-container">Desktop</button>
                     <button type="button" data-ve-view="mobile" class="rounded-md px-space-md py-space-xs font-label-sm text-label-sm font-bold text-primary">Mobile</button>
                 </div>
+                <span class="hidden font-body-sm text-body-sm text-on-surface-variant lg:inline">Klik elemen di preview untuk memilih, dobel-klik teks untuk edit.</span>
                 <button type="button" id="ve-reload" class="font-label-sm text-label-sm font-bold text-primary underline">Muat Ulang Preview</button>
             </div>
             <iframe id="ve-preview" src="{{ $previewUrl }}" title="Live preview" class="block h-[75vh] w-full bg-white transition-all"></iframe>
@@ -128,6 +129,133 @@
 
             function sectionEl(key) {
                 return doc ? doc.querySelector('[data-section="' + key + '"]') : null;
+            }
+
+            function cardFor(key) {
+                return form.querySelector('[data-ve-card="' + key + '"]');
+            }
+
+            function highlightCard(key) {
+                form.querySelectorAll('[data-ve-card]').forEach(function (card) {
+                    var on = card.dataset.veCard === key;
+                    card.style.outline = on ? '2px solid #2c3364' : '';
+                    card.style.outlineOffset = on ? '-2px' : '';
+                });
+            }
+
+            function selectSection(key, opts) {
+                opts = opts || {};
+                var el = sectionEl(key);
+                if (!el) return;
+                doc.querySelectorAll('[data-section].ve-selected').forEach(function (node) {
+                    node.classList.remove('ve-selected');
+                });
+                el.classList.add('ve-selected');
+                highlightCard(key);
+                if (opts.scrollForm) {
+                    var card = cardFor(key);
+                    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                if (opts.focusField) {
+                    var input = form.querySelector('[data-live-field="title"][data-section-key="' + key + '"]');
+                    if (input) input.focus({ preventScroll: true });
+                }
+                if (opts.scrollPreview !== false) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            var editableNodes = [
+                ['data-section-title', 'title'],
+                ['data-section-subtitle', 'subtitle'],
+                ['data-section-button', 'button_text']
+            ];
+
+            function editableTarget(node) {
+                for (var i = 0; i < editableNodes.length; i++) {
+                    var hit = node.closest('[' + editableNodes[i][0] + ']');
+                    if (hit) return { node: hit, field: editableNodes[i][1] };
+                }
+                return null;
+            }
+
+            function startInlineEdit(node, key, field) {
+                if (node.isContentEditable) return;
+                var input = form.querySelector('[data-live-field="' + field + '"][data-section-key="' + key + '"]');
+                if (!input) return;
+                var original = node.textContent;
+                node.contentEditable = 'true';
+                node.classList.add('ve-editing');
+                node.focus();
+                var range = doc.createRange();
+                range.selectNodeContents(node);
+                var sel = doc.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+
+                function onInput() {
+                    input.value = node.textContent;
+                }
+                function onKey(event) {
+                    if (event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        node.blur();
+                    } else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        node.textContent = original;
+                        node.blur();
+                    }
+                }
+                function cleanup() {
+                    node.removeEventListener('input', onInput);
+                    node.removeEventListener('keydown', onKey);
+                    node.removeEventListener('blur', cleanup);
+                    node.contentEditable = 'false';
+                    node.classList.remove('ve-editing');
+                    input.value = node.textContent;
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+
+                node.addEventListener('input', onInput);
+                node.addEventListener('keydown', onKey);
+                node.addEventListener('blur', cleanup);
+            }
+
+            function onPreviewClick(event) {
+                if (event.target.closest('.ve-editing')) return;
+                event.preventDefault();
+                event.stopPropagation();
+                var section = event.target.closest('[data-section]');
+                if (!section) return;
+                selectSection(section.dataset.section, { scrollForm: true, focusField: true });
+            }
+
+            function onPreviewDblClick(event) {
+                var hit = editableTarget(event.target);
+                if (!hit) return;
+                var section = hit.node.closest('[data-section]');
+                if (!section) return;
+                event.preventDefault();
+                event.stopPropagation();
+                selectSection(section.dataset.section, { scrollForm: true });
+                startInlineEdit(hit.node, section.dataset.section, hit.field);
+            }
+
+            function initEditMode() {
+                if (!doc || doc.getElementById('ve-edit-style')) return;
+                var style = doc.createElement('style');
+                style.id = 've-edit-style';
+                style.textContent = [
+                    '[data-section]{cursor:pointer;position:relative;}',
+                    '[data-section]:hover{outline:2px dashed rgba(44,51,100,.45);outline-offset:-2px;}',
+                    '[data-section]:hover::after{content:attr(data-section);position:absolute;top:0;left:0;transform:translateY(-100%);background:#2c3364;color:#fff;font:600 11px/18px sans-serif;padding:0 8px;border-radius:4px 4px 0 0;letter-spacing:.04em;text-transform:uppercase;pointer-events:none;z-index:60;}',
+                    '[data-section].ve-selected{outline:3px solid #2c3364;outline-offset:-3px;}',
+                    '[data-section] [data-section-title]:hover,[data-section] [data-section-subtitle]:hover,[data-section] [data-section-button]:hover{outline:2px dashed #c9a100;outline-offset:-2px;cursor:text;}',
+                    '[data-section] .ve-editing{outline:2px solid #efd071 !important;outline-offset:-2px;cursor:text;background:rgba(239,208,113,.12);}'
+                ].join('');
+                doc.head.appendChild(style);
+                doc.addEventListener('click', onPreviewClick, true);
+                doc.addEventListener('dblclick', onPreviewDblClick, true);
             }
 
             function syncColors() {
@@ -263,10 +391,26 @@
             form.addEventListener('input', onFieldChange);
             form.addEventListener('change', onFieldChange);
 
-            frame.addEventListener('load', function () {
-                doc = frame.contentDocument;
-                syncAll();
+            form.addEventListener('click', function (event) {
+                var card = event.target.closest('[data-ve-card]');
+                if (!card || event.target.closest('input, select, textarea, button, a')) return;
+                selectSection(card.dataset.veCard, { scrollForm: false, scrollPreview: true });
             });
+
+            form.addEventListener('focusin', function (event) {
+                var field = event.target.closest('[data-live-field]');
+                if (!field || !field.dataset.sectionKey || !doc) return;
+                selectSection(field.dataset.sectionKey, { scrollForm: false, scrollPreview: true });
+            });
+
+            // Jangan tunggu iframe `load` (gambar berat bisa lama): pasang begitu DOM preview interactive.
+            setInterval(function () {
+                var next = frame.contentDocument;
+                if (!next || (next.readyState !== 'interactive' && next.readyState !== 'complete') || next === doc) return;
+                doc = next;
+                initEditMode();
+                syncAll();
+            }, 300);
 
             document.querySelectorAll('[data-ve-view]').forEach(function (button) {
                 button.addEventListener('click', function () {
