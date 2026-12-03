@@ -221,6 +221,49 @@ class AdminTest extends TestCase
             ->assertContent(base64_decode($media->data));
     }
 
+    public function test_visual_editor_media_endpoints_require_editor_authorization(): void
+    {
+        $this->postJson('/admin/visual-editor/media')->assertUnauthorized();
+        $this->postJson('/admin/visual-editor/media/reset')->assertUnauthorized();
+
+        $hrManager = $this->user('HR Manager');
+        $this->actingAs($hrManager)->postJson('/admin/visual-editor/media')->assertForbidden();
+        $this->actingAs($hrManager)->postJson('/admin/visual-editor/media/reset')->assertForbidden();
+    }
+
+    public function test_visual_editor_media_upload_rejects_invalid_target_and_file(): void
+    {
+        $page = Page::create(['title' => 'Beranda', 'slug' => 'beranda', 'is_published' => true]);
+
+        $this->actingAs($this->user('Editor'))
+            ->post('/admin/visual-editor/media', [
+                'target' => "media:{$page->id}:home/hero",
+                'file' => UploadedFile::fake()->create('notes.txt', 8, 'text/plain'),
+            ], ['Accept' => 'application/json'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['target', 'file']);
+
+        $this->assertDatabaseCount('page_media', 0);
+    }
+
+    public function test_public_home_renders_uploaded_media_and_temporary_migration_route_is_absent(): void
+    {
+        $page = Page::create(['title' => 'Beranda', 'slug' => 'beranda', 'is_published' => true]);
+        $media = PageMedia::create([
+            'page_id' => $page->id,
+            'key' => 'home.hero.photo',
+            'mime' => 'image/png',
+            'data' => base64_encode('image-data'),
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('src="'.route('media.show', ['page' => $page->id, 'key' => 'home.hero.photo']).'?v='.$media->updated_at->timestamp.'"', false)
+            ->assertSee('data-media-target="media:'.$page->id.':home.hero.photo"', false);
+
+        $this->get('/_setup/migrate')->assertNotFound();
+    }
+
     public function test_visual_editor_media_reset_is_idempotent(): void
     {
         $page = Page::create(['title' => 'Beranda', 'slug' => 'beranda', 'is_published' => true]);
