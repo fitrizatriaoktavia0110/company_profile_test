@@ -1,0 +1,10 @@
+/.git
+/.agents
+/.qoder
+/docs
+/tests
+/vendor
+/node_modules
+/.env
+/.env.example
+/phpunit.xml
