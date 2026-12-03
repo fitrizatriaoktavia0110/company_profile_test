@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\NavItem;
 use App\Models\Page;
+use App\Models\PageMedia;
 use App\Models\PageSection;
 use App\Models\Service;
 use App\Models\SiteSetting;
@@ -186,6 +187,59 @@ class AdminTest extends TestCase
         $this->actingAs($this->user('HR Manager'))->get('/admin/visual-editor')->assertForbidden();
         $this->actingAs($this->user('Editor'))->get('/admin/visual-editor')->assertOk();
         $this->actingAs($this->user('Super Admin'))->get('/admin/visual-editor')->assertOk();
+    }
+
+    public function test_visual_editor_media_upload_is_idempotent_and_publicly_served(): void
+    {
+        $page = Page::create(['title' => 'Beranda', 'slug' => 'beranda', 'is_published' => true]);
+        $target = "media:{$page->id}:home.hero.photo";
+        $editor = $this->user('Editor');
+        $firstFile = UploadedFile::fake()->image('hero-awal.png');
+        $secondFile = UploadedFile::fake()->image('hero-baru.png');
+
+        $this->actingAs($this->user('HR Manager'))
+            ->post('/admin/visual-editor/media', ['target' => $target, 'file' => $firstFile])
+            ->assertForbidden();
+
+        $this->actingAs($editor)
+            ->post('/admin/visual-editor/media', ['target' => $target, 'file' => $firstFile])
+            ->assertOk()
+            ->assertJson(['saved' => true]);
+
+        $this->actingAs($editor)
+            ->post('/admin/visual-editor/media', ['target' => $target, 'file' => $secondFile])
+            ->assertOk()
+            ->assertJson(['saved' => true]);
+
+        $this->assertDatabaseCount('page_media', 1);
+        $media = PageMedia::firstOrFail();
+        $this->assertSame(base64_encode(file_get_contents($secondFile->getRealPath())), $media->data);
+
+        $this->get(route('media.show', ['page' => $page->id, 'key' => 'home.hero.photo']))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png')
+            ->assertContent(base64_decode($media->data));
+    }
+
+    public function test_visual_editor_media_reset_is_idempotent(): void
+    {
+        $page = Page::create(['title' => 'Beranda', 'slug' => 'beranda', 'is_published' => true]);
+        PageMedia::create([
+            'page_id' => $page->id,
+            'key' => 'home.hero.photo',
+            'mime' => 'image/png',
+            'data' => base64_encode('image-data'),
+        ]);
+
+        $editor = $this->user('Editor');
+        foreach ([1, 2] as $_) {
+            $this->actingAs($editor)
+                ->postJson('/admin/visual-editor/media/reset', ['page_id' => $page->id])
+                ->assertOk()
+                ->assertJson(['saved' => true]);
+        }
+
+        $this->assertDatabaseCount('page_media', 0);
     }
 
     public function test_visual_editor_save_persists_section_layout_and_theme(): void

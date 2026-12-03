@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\VisualEditorController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Public\MediaController;
 use App\Http\Controllers\Public\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,8 @@ Route::get('/portofolio', [PageController::class, 'portfolio'])->name('portfolio
 Route::get('/karir', [PageController::class, 'career'])->name('career');
 Route::get('/kontak', [PageController::class, 'contact'])->name('contact');
 Route::post('/kontak', [PageController::class, 'sendContact'])->middleware('throttle:5,1')->name('contact.store');
+Route::get('/media/{page}/{key}', [MediaController::class, 'show'])
+    ->whereNumber('page')->where('key', '[a-z0-9_.-]+')->name('media.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -42,6 +45,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::get('visual-editor', [VisualEditorController::class, 'index'])->name('visual-editor.index');
         Route::post('visual-editor/save', [VisualEditorController::class, 'save'])->name('visual-editor.save');
         Route::post('visual-editor/element', [VisualEditorController::class, 'saveElement'])->name('visual-editor.element');
+        Route::post('visual-editor/media', [VisualEditorController::class, 'saveMedia'])->name('visual-editor.media');
+        Route::post('visual-editor/media/reset', [VisualEditorController::class, 'resetMedia'])->name('visual-editor.media.reset');
 
         Route::resource('pages', PageContentController::class)->except(['show', 'create']);
         Route::post('pages/{page}/sections', [PageContentController::class, 'storeSection'])->name('pages.sections.store');

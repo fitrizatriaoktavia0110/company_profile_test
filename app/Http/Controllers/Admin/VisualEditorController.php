@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Career;
 use App\Models\Page;
+use App\Models\PageMedia;
 use App\Models\PageSection;
 use App\Models\PageText;
 use App\Models\Portfolio;
@@ -58,6 +59,33 @@ class VisualEditorController extends Controller
         abort_unless(in_array($field, $allowed, true), 422);
 
         $class::findOrFail((int) $id)->update([$field => $data['value']]);
+
+        return response()->json(['saved' => true]);
+    }
+
+    public function saveMedia(Request $request)
+    {
+        $data = $request->validate([
+            'target' => ['required', 'string', 'regex:/^media:\d+:[a-z0-9_.-]+$/'],
+            'file' => ['required', 'image', 'mimes:jpeg,png,webp,gif', 'max:3072'],
+        ]);
+
+        [, $pageId, $key] = explode(':', $data['target'], 3);
+        $page = Page::findOrFail((int) $pageId);
+        $file = $data['file'];
+
+        PageMedia::updateOrCreate(
+            ['page_id' => $page->id, 'key' => $key],
+            ['mime' => $file->getMimeType(), 'data' => base64_encode(file_get_contents($file->getRealPath()))]
+        );
+
+        return response()->json(['saved' => true]);
+    }
+
+    public function resetMedia(Request $request)
+    {
+        $data = $request->validate(['page_id' => ['required', 'integer']]);
+        PageMedia::where('page_id', $data['page_id'])->delete();
 
         return response()->json(['saved' => true]);
     }

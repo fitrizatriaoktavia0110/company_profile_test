@@ -18,7 +18,7 @@
         <section class="relative w-full bg-primary-container overflow-hidden min-h-[320px] flex items-center" data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}">
           <!-- Grayscale Background Photo with Gradient Mask -->
           <div class="absolute inset-0 z-0">
-            <img alt="Overhead grayscale monochrome photo of corporate office workspace" class="w-full h-full object-cover filter grayscale contrast-125 opacity-25" src="{{ asset('assets/images/workspace-home-about.jpg') }}">
+            <x-media :page="$page" k="about.header.photo" alt="Overhead grayscale monochrome photo of corporate office workspace" class="w-full h-full object-cover filter grayscale contrast-125 opacity-25" src="{{ asset('assets/images/workspace-home-about.jpg') }}" />
             <div class="absolute inset-0 bg-linear-to-r from-primary-container via-primary-container/90 to-transparent"></div>
           </div>
           <!-- Slicing Diagonal Chevron Accent (Right Side) -->

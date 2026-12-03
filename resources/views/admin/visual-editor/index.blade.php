@@ -108,10 +108,14 @@
                     <button type="button" data-ve-view="desktop" class="rounded-md px-space-md py-space-xs font-label-sm text-label-sm font-bold bg-primary-container text-secondary-container">Desktop</button>
                     <button type="button" data-ve-view="mobile" class="rounded-md px-space-md py-space-xs font-label-sm text-label-sm font-bold text-primary">Mobile</button>
                 </div>
-                <span class="hidden font-body-sm text-body-sm text-on-surface-variant lg:inline">Klik section untuk memilih. Teks bergaris putus-putus kuning: dobel-klik untuk edit langsung, Enter menyimpan.</span>
-                <button type="button" id="ve-reload" class="font-label-sm text-label-sm font-bold text-primary underline">Muat Ulang Preview</button>
+                <span class="hidden font-body-sm text-body-sm text-on-surface-variant lg:inline">Klik section untuk memilih. Teks bergaris putus-putus kuning: dobel-klik untuk edit, Enter simpan. Klik gambar/visual bergaris hijau untuk mengganti gambar.</span>
+                <div class="flex shrink-0 items-center gap-space-md">
+                    <button type="button" id="ve-reset-media" class="font-label-sm text-label-sm font-bold text-on-surface-variant underline">Reset Gambar</button>
+                    <button type="button" id="ve-reload" class="font-label-sm text-label-sm font-bold text-primary underline">Muat Ulang Preview</button>
+                </div>
             </div>
             <iframe id="ve-preview" src="{{ $previewUrl }}" title="Live preview" class="block h-[75vh] w-full bg-white transition-all"></iframe>
+            <input type="file" id="ve-media-input" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
         </div>
     </form>
 
@@ -225,10 +229,61 @@
                 if (event.target.closest('.ve-editing')) return;
                 event.preventDefault();
                 event.stopPropagation();
+                var mediaEl = event.target.closest('[data-media-target]');
+                if (mediaEl) { requestMedia(mediaEl.dataset.mediaTarget); return; }
                 var section = event.target.closest('[data-section]');
                 if (!section) return;
                 selectSection(section.dataset.section, { scrollForm: true, focusField: true });
             }
+
+            var mediaInput = document.getElementById('ve-media-input');
+            var pendingMediaTarget = null;
+
+            function requestMedia(target) {
+                pendingMediaTarget = target;
+                mediaInput.value = '';
+                mediaInput.click();
+            }
+
+            function reloadPreview() {
+                if (frame.contentWindow) frame.contentWindow.location.reload();
+            }
+
+            mediaInput.addEventListener('change', function () {
+                if (!mediaInput.files.length || !pendingMediaTarget) return;
+                var body = new FormData();
+                body.append('target', pendingMediaTarget);
+                body.append('file', mediaInput.files[0]);
+                var token = form.querySelector('input[name="_token"]');
+                toast('Mengunggah gambar...');
+                fetch('{{ route('admin.visual-editor.media') }}', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': token ? token.value : '' },
+                    body: body
+                }).then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    toast('Gambar tersimpan');
+                    reloadPreview();
+                }).catch(function () {
+                    toast('Gagal mengunggah gambar');
+                });
+            });
+
+            document.getElementById('ve-reset-media').addEventListener('click', function () {
+                if (!confirm('Kembalikan semua gambar halaman ini ke default?')) return;
+                var token = form.querySelector('input[name="_token"]');
+                fetch('{{ route('admin.visual-editor.media.reset') }}', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token ? token.value : '' },
+                    body: JSON.stringify({ page_id: {{ $page?->id ?? 0 }} })
+                }).then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    toast('Gambar dikembalikan ke default');
+                    reloadPreview();
+                }).catch(function () {
+                    toast('Gagal reset gambar');
+                });
+            });
 
             function onPreviewDblClick(event) {
                 if (event.target.closest('.ve-editing')) return;
@@ -332,7 +387,10 @@
                     '[data-section] [data-section-title]:hover,[data-section] [data-section-subtitle]:hover,[data-section] [data-section-button]:hover{outline:2px dashed #c9a100;outline-offset:-2px;cursor:text;}',
                     '[data-section] .ve-editing{outline:2px solid #efd071 !important;outline-offset:-2px;cursor:text;background:rgba(239,208,113,.12);}',
                     '[data-e]:hover{outline:2px dashed #c9a100;outline-offset:-2px;cursor:text;}',
-                    '[data-e].ve-editing{outline:2px solid #efd071 !important;outline-offset:-2px;cursor:text;background:rgba(239,208,113,.12);}'
+                    '[data-e].ve-editing{outline:2px solid #efd071 !important;outline-offset:-2px;cursor:text;background:rgba(239,208,113,.12);}',
+                    '[data-media-target]{cursor:pointer;}',
+                    '[data-media-target]:hover{outline:3px dashed #4E8F66;outline-offset:-3px;}',
+                    '[data-media-target]:hover::after{content:"GANTI GAMBAR";position:absolute;top:8px;left:8px;background:#4E8F66;color:#fff;font:700 10px/20px sans-serif;padding:0 8px;border-radius:4px;letter-spacing:.06em;z-index:70;pointer-events:none;}'
                 ].join('');
                 doc.head.appendChild(style);
                 doc.addEventListener('click', onPreviewClick, true);

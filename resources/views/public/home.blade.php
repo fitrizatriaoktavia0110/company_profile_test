@@ -13,7 +13,7 @@
         <section class="relative w-full h-[680px] bg-primary overflow-hidden flex flex-col justify-between" data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}">
           <!-- Top Image Container with High Contrast Grayscale -->
           <div class="relative w-full h-[380px] overflow-hidden">
-            <img alt="Overhead grayscale monochrome photo of modern workspace desk with laptop, glasses, and mouse" class="w-full h-full object-cover filter grayscale contrast-125 brightness-90" src="{{ asset('assets/images/workspace-home-about.jpg') }}">
+            <x-media :page="$page" k="home.hero.photo" alt="Overhead grayscale monochrome photo of modern workspace desk with laptop, glasses, and mouse" class="w-full h-full object-cover filter grayscale contrast-125 brightness-90" src="{{ asset('assets/images/workspace-home-about.jpg') }}" />
             <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
           </div>
           <!-- Solid Chevron V Divider (#EFD071) cutting dynamically between photo & navy -->
@@ -38,7 +38,7 @@
               <!-- Right Logo Showcase: Crisp & Clean Brand Mark -->
               <div class="flex items-center justify-center lg:justify-end w-full lg:w-auto pr-4">
                 <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-2xl flex items-center justify-center w-auto border-4 border-secondary-container/20">
-                  <img alt="Official Logo PT Durio Indigo" class="h-20 w-auto object-contain max-w-[320px]" src="{{ asset('assets/images/durioLogo.png') }}">
+                  <x-media :page="$page" k="home.logo" alt="Official Logo PT Durio Indigo" class="h-20 w-auto object-contain max-w-[320px]" src="{{ asset('assets/images/durioLogo.png') }}" />
                 </div>
               </div>
             </div>
@@ -51,7 +51,7 @@
               <!-- Left: Candid Team Image Composition with Diagonal Yellow Chevron -->
               <div class="lg:col-span-6 relative">
                 <div class="relative w-full h-[460px] rounded-xl overflow-hidden shadow-xl bg-surface-container">
-                  <img alt="Candid overhead team looking at screens" class="w-full h-full object-cover filter grayscale" src="{{ asset('assets/images/team-home.jpg') }}">
+                  <x-media :page="$page" k="home.team.photo" alt="Candid overhead team looking at screens" class="w-full h-full object-cover filter grayscale" src="{{ asset('assets/images/team-home.jpg') }}" />
                   <!-- Angled Yellow Accent Strip with Bold Motto -->
                   <div class="absolute -bottom-2 -left-2 right-0 bg-secondary-container py-4 px-8 text-primary shadow-lg transform -rotate-2" style="clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%);">
                     <span class="font-headline-sm text-headline-sm font-extrabold uppercase tracking-tight block text-primary"><x-etext :page="$page" k="home.motto">We care about your happiness!</x-etext></span>
@@ -167,9 +167,18 @@
                   <a class="inline-flex items-center justify-center px-space-xl py-space-sm bg-[#4E8F66] hover:bg-[#42795A] text-white font-label-md text-label-md font-bold uppercase rounded-lg shadow-lg transition-all" href="{{ url('/portofolio') }}">Lihat Semua Produk</a>
                 </div>
               </div>
-              <!-- Right: Unified SIP Dashboard -->
+              <!-- Right: Unified SIP Dashboard (bisa diganti gambar dari Visual Editor) -->
               <div class="lg:col-span-6 relative flex items-center justify-center lg:justify-end">
-                <div class="relative w-full max-w-[600px]">
+                @php $sipVisual = $page ? \App\Models\PageMedia::for($page->id, 'home.sip.visual') : null; @endphp
+                @if ($sipVisual)
+                  <img
+                    src="{{ route('media.show', ['page' => $page->id, 'key' => 'home.sip.visual']) }}?v={{ $sipVisual->updated_at->timestamp }}"
+                    alt="Visualisasi dashboard SIP"
+                    class="w-full max-w-[600px] rounded-2xl shadow-2xl"
+                    data-media-target="media:{{ $page->id }}:home.sip.visual"
+                  >
+                @else
+                <div class="relative w-full max-w-[600px]" @if ($page) data-media-target="media:{{ $page->id }}:home.sip.visual" @endif>
                   <div class="absolute inset-8 bg-[#7CC4E6]/15 blur-3xl rounded-full" aria-hidden="true"></div>
                   <div class="relative rounded-2xl border border-white/15 bg-[#202641] p-2 shadow-[0_28px_80px_-28px_rgba(0,0,0,0.75)]">
                     <div class="overflow-hidden rounded-xl border border-white/10 bg-[#2A3055]">
@@ -265,6 +274,7 @@
                     </div>
                   </div>
                 </div>
+                @endif
               </div>
             </div>
           </div>

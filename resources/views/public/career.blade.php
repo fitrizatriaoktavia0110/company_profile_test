@@ -14,12 +14,13 @@
           data-section="hero" data-layout="{{ $hero?->extra_data['layout_variant'] ?? 'default' }}"
         >
           <!-- Background Image Layer -->
-          <div
-            class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity scale-105 transition-transform duration-1000"
-            style="
-              background-image: url(&quot;{{ asset('assets/images/top-down-team.png') }}&quot;);
-            "
-          ></div>
+          <x-media
+            :page="$page"
+            k="career.hero.bg"
+            alt="Tim teknologi Durio Indigo dilihat dari atas"
+            class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105 transition-transform duration-1000"
+            src="{{ asset('assets/images/top-down-team.png') }}"
+          />
           <!-- Deep Navy Geometric Gradient & Angular Scrim -->
           <div
             class="absolute inset-0 bg-gradient-to-r from-primary-container via-primary-container/90 to-primary/80"
