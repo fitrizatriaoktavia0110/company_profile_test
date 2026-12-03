@@ -54,19 +54,19 @@
                   <img alt="Candid overhead team looking at screens" class="w-full h-full object-cover filter grayscale" src="{{ asset('assets/images/team-home.jpg') }}">
                   <!-- Angled Yellow Accent Strip with Bold Motto -->
                   <div class="absolute -bottom-2 -left-2 right-0 bg-secondary-container py-4 px-8 text-primary shadow-lg transform -rotate-2" style="clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%);">
-                    <span class="font-headline-sm text-headline-sm font-extrabold uppercase tracking-tight block text-primary">We care about your happiness!</span>
+                    <span class="font-headline-sm text-headline-sm font-extrabold uppercase tracking-tight block text-primary"><x-etext :page="$page" k="home.motto">We care about your happiness!</x-etext></span>
                   </div>
                 </div>
               </div>
               <!-- Right: Narrative Content -->
               <div class="lg:col-span-6 flex flex-col justify-center">
-                <span class="font-category-eyebrow text-category-eyebrow text-primary uppercase tracking-widest mb-space-xs block font-extrabold">01 — TENTANG KAMI</span>
-                <h2 class="font-headline-lg text-headline-lg text-primary font-bold mb-space-xs">We care about your happiness!</h2>
+                <span class="font-category-eyebrow text-category-eyebrow text-primary uppercase tracking-widest mb-space-xs block font-extrabold"><x-etext :page="$page" k="home.about.eyebrow">01 — TENTANG KAMI</x-etext></span>
+                <h2 class="font-headline-lg text-headline-lg text-primary font-bold mb-space-xs"><x-etext :page="$page" k="home.about.heading">We care about your happiness!</x-etext></h2>
                 <div class="w-20 h-1 bg-secondary-container mb-space-lg"></div>
                 <div class="space-y-space-md text-on-surface-variant font-body-md text-body-md leading-relaxed">
-                  <p>Awal support di beberapa perusahaan yang bergerak di bidang perkebunan di wilayah Sumatera, karena kebutuhan semakin meningkat menjadi tantangan untuk PT. Durio Indigo memenuhi kebutuhan tersebut.</p>
-                  <p>Dengan diresmikan PT. Durio Indigo pada tanggal 20 Maret 2010 di Medan, maka perusahaan ini semakin berkembang dengan meluncurkan berbagai produk aplikasi / program yang dikemas untuk berbagai kebutuhan industri, korporate, pendidikan, retail, edukasi dan pemerintahan.</p>
-                  <p>Sekarang, PT. Durio Indigo meningkatkan layanannya di berbagai kota di Indonesia antara lain Jakarta, Bandung, Kalimantan, Yogyakarta, Purbalingga, Jepara, dan Medan.</p>
+                  <p><x-etext :page="$page" k="home.about.p1">Awal support di beberapa perusahaan yang bergerak di bidang perkebunan di wilayah Sumatera, karena kebutuhan semakin meningkat menjadi tantangan untuk PT. Durio Indigo memenuhi kebutuhan tersebut.</x-etext></p>
+                  <p><x-etext :page="$page" k="home.about.p2">Dengan diresmikan PT. Durio Indigo pada tanggal 20 Maret 2010 di Medan, maka perusahaan ini semakin berkembang dengan meluncurkan berbagai produk aplikasi / program yang dikemas untuk berbagai kebutuhan industri, korporate, pendidikan, retail, edukasi dan pemerintahan.</x-etext></p>
+                  <p><x-etext :page="$page" k="home.about.p3">Sekarang, PT. Durio Indigo meningkatkan layanannya di berbagai kota di Indonesia antara lain Jakarta, Bandung, Kalimantan, Yogyakarta, Purbalingga, Jepara, dan Medan.</x-etext></p>
                 </div>
                 <div class="mt-space-lg">
                   <a class="inline-flex items-center gap-space-xs font-label-md text-label-md font-bold text-primary hover:text-secondary-fixed-dim transition-colors group" href="{{ url('/tentang') }}">
@@ -83,8 +83,8 @@
           <div class="max-w-[1440px] mx-auto px-margin">
             <!-- Section Header -->
             <div class="flex flex-col mb-space-xl">
-              <span class="font-category-eyebrow text-category-eyebrow text-primary uppercase tracking-widest mb-space-xs font-extrabold"> 02 — LAYANAN </span>
-              <h2 class="font-headline-lg text-headline-lg text-primary font-bold mb-space-xs">Layanan Kami</h2>
+              <span class="font-category-eyebrow text-category-eyebrow text-primary uppercase tracking-widest mb-space-xs font-extrabold"><x-etext :page="$page" k="home.services.eyebrow">02 — LAYANAN</x-etext></span>
+              <h2 class="font-headline-lg text-headline-lg text-primary font-bold mb-space-xs"><x-etext :page="$page" k="home.services.heading">Layanan Kami</x-etext></h2>
               <div class="w-16 h-1 bg-secondary-container"></div>
             </div>
             <!-- 3x2 Grid of Cards with Bold Flat Illustration Icons -->
@@ -95,8 +95,8 @@
                   <div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center mb-space-md text-primary-container">
                     <x-icon :name="$icon" class="h-10 w-10" />
                   </div>
-                  <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs">{{ $service->title }}</h3>
-                  <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">{{ $service->short_description }}</p>
+                  <h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-space-xs" data-e="service:{{ $service->id }}:title">{{ $service->title }}</h3>
+                  <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" data-e="service:{{ $service->id }}:short_description">{{ $service->short_description }}</p>
                 </div>
               @endforeach
             </div>
@@ -117,50 +117,50 @@
                     </svg>
                   </div>
                   <div>
-                    <span class="font-category-eyebrow text-category-eyebrow text-secondary-container uppercase tracking-widest block font-extrabold">PRODUK UNGGULAN</span>
-                    <span class="font-body-sm text-body-sm text-surface-variant font-medium">Enterprise Resource Planning</span>
+                    <span class="font-category-eyebrow text-category-eyebrow text-secondary-container uppercase tracking-widest block font-extrabold"><x-etext :page="$page" k="home.sip.eyebrow">PRODUK UNGGULAN</x-etext></span>
+                    <span class="font-body-sm text-body-sm text-surface-variant font-medium"><x-etext :page="$page" k="home.sip.prodtype">Enterprise Resource Planning</x-etext></span>
                   </div>
                 </div>
-                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs">Simply Information Plantation (SIP)</h2>
-                <p class="font-headline-sm text-headline-sm text-[#7CC4E6] font-semibold mb-space-sm">Sistem Manajemen Perusahaan Kelapa Sawit</p>
-                <p class="font-body-md text-body-md text-surface-container-high leading-relaxed mb-space-lg">Solusi ERP komprehensif teruji untuk perusahaan perkebunan dan pabrik kelapa sawit (PKS) di seluruh Indonesia.</p>
+                <h2 class="font-headline-lg text-headline-lg font-bold text-white mb-space-xs"><x-etext :page="$page" k="home.sip.heading">Simply Information Plantation (SIP)</x-etext></h2>
+                <p class="font-headline-sm text-headline-sm text-[#7CC4E6] font-semibold mb-space-sm"><x-etext :page="$page" k="home.sip.tagline">Sistem Manajemen Perusahaan Kelapa Sawit</x-etext></p>
+                <p class="font-body-md text-body-md text-surface-container-high leading-relaxed mb-space-lg"><x-etext :page="$page" k="home.sip.desc">Solusi ERP komprehensif teruji untuk perusahaan perkebunan dan pabrik kelapa sawit (PKS) di seluruh Indonesia.</x-etext></p>
                 <!-- 9 Authentic Modules Grid (2 Columns, strictly genuine modules) -->
                 <div class="grid grid-cols-2 gap-y-3 gap-x-6 mb-space-xl">
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Produksi Kebun</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m1">Produksi Kebun</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Produksi PMKS</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m2">Produksi PMKS</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Keuangan</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m3">Keuangan</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Procurement</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m4">Procurement</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Warehouse</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m5">Warehouse</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Transport</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m6">Transport</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">HRD</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m7">HRD</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Budgeting</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m8">Budgeting</x-etext></span>
                   </div>
                   <div class="flex items-center gap-space-sm">
                     <span class="material-symbols-outlined text-[#4E8F66] text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-body-md text-body-md text-white font-medium">Labor Payroll</span>
+                    <span class="font-body-md text-body-md text-white font-medium"><x-etext :page="$page" k="home.sip.m9">Labor Payroll</x-etext></span>
                   </div>
                 </div>
                 <div>

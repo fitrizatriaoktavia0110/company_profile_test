@@ -41,6 +41,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
         Route::get('visual-editor', [VisualEditorController::class, 'index'])->name('visual-editor.index');
         Route::post('visual-editor/save', [VisualEditorController::class, 'save'])->name('visual-editor.save');
+        Route::post('visual-editor/element', [VisualEditorController::class, 'saveElement'])->name('visual-editor.element');
 
         Route::resource('pages', PageContentController::class)->except(['show', 'create']);
         Route::post('pages/{page}/sections', [PageContentController::class, 'storeSection'])->name('pages.sections.store');

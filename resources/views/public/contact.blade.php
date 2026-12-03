@@ -28,11 +28,11 @@
               <!-- Kolom 1: Head Office (Medan) -->
               <div class="lg:col-span-4 bg-secondary-fixed-dim/20 rounded-xl p-space-xl flex flex-col justify-between backdrop-blur-xs">
                 <div>
-                  <div class="inline-block bg-tertiary text-secondary-container px-space-md py-1 rounded-xs font-category-eyebrow text-category-eyebrow tracking-widest uppercase mb-space-md shadow-xs">Head Office</div>
-                  <h2 class="font-headline-lg text-headline-lg font-bold text-primary-container mb-space-sm tracking-tight">Medan</h2>
+                  <div class="inline-block bg-tertiary text-secondary-container px-space-md py-1 rounded-xs font-category-eyebrow text-category-eyebrow tracking-widest uppercase mb-space-md shadow-xs"><x-etext :page="$page" k="kontak.head_office.badge">Head Office</x-etext></div>
+                  <h2 class="font-headline-lg text-headline-lg font-bold text-primary-container mb-space-sm tracking-tight"><x-etext :page="$page" k="kontak.medan.title">Medan</x-etext></h2>
                   <div class="flex items-start gap-space-sm text-primary-container/90 mb-space-lg">
                     <span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5">location_on</span>
-                    <p class="font-body-md text-body-md leading-relaxed font-semibold">{!! nl2br(e($siteSettings->office_address ?: "Graha Mangatur II\nJl. Kapten Maulana Lubis No. 9\nMedan, Sumatera Utara")) !!}</p>
+                    <p class="font-body-md text-body-md leading-relaxed font-semibold"><x-etext :page="$page" k="kontak.medan.address">{!! nl2br(e($siteSettings->office_address ?: "Graha Mangatur II\nJl. Kapten Maulana Lubis No. 9\nMedan, Sumatera Utara")) !!}</x-etext></p>
                   </div>
                 </div>
                 <div class="pt-space-md flex flex-col gap-space-sm">
@@ -68,9 +68,9 @@
               <!-- Kolom 3: Hubungi Langsung (Aksi) -->
               <div class="lg:col-span-4 bg-surface-container-lowest/90 rounded-xl p-space-xl flex flex-col justify-between shadow-md">
                 <div>
-                  <span class="font-category-eyebrow text-category-eyebrow text-on-surface-variant font-bold tracking-widest uppercase block mb-space-xs">Komunikasi Cepat</span>
-                  <h2 class="font-headline-md text-headline-md font-bold text-primary-container tracking-tight mb-space-md">Hubungi Langsung</h2>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Tim engineering dan konsultan solusi Durio Indigo siap berdiskusi langsung mengenai spesifikasi sistem Anda.</p>
+                  <span class="font-category-eyebrow text-category-eyebrow text-on-surface-variant font-bold tracking-widest uppercase block mb-space-xs"><x-etext :page="$page" k="kontak.quick.eyebrow">Komunikasi Cepat</x-etext></span>
+                  <h2 class="font-headline-md text-headline-md font-bold text-primary-container tracking-tight mb-space-md"><x-etext :page="$page" k="kontak.quick.title">Hubungi Langsung</x-etext></h2>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"><x-etext :page="$page" k="kontak.quick.text">Tim engineering dan konsultan solusi Durio Indigo siap berdiskusi langsung mengenai spesifikasi sistem Anda.</x-etext></p>
                 </div>
                 <div class="flex flex-col gap-space-md mt-space-xl">
                   <!-- Tombol WhatsApp: Solid Navy #1B2150 -->
@@ -95,8 +95,8 @@
           <div class="max-w-[1440px] w-full mx-auto px-margin">
             <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-2xl p-space-xl md:p-space-2xl shadow-md">
               <div class="mb-space-xl">
-                <span class="font-category-eyebrow text-category-eyebrow text-primary font-bold uppercase tracking-widest block mb-space-xs">Hubungi Kami</span>
-                <h2 class="font-headline-lg text-headline-lg text-primary font-bold">Kirim Pesan</h2>
+                <span class="font-category-eyebrow text-category-eyebrow text-primary font-bold uppercase tracking-widest block mb-space-xs"><x-etext :page="$page" k="kontak.form.eyebrow">Hubungi Kami</x-etext></span>
+                <h2 class="font-headline-lg text-headline-lg text-primary font-bold"><x-etext :page="$page" k="kontak.form.title">Kirim Pesan</x-etext></h2>
               </div>
               @if (session('success'))
                 <div class="mb-space-lg rounded-lg border border-green-600/30 bg-green-100 px-space-md py-space-sm font-body-md text-body-md text-green-800">{{ session('success') }}</div>
@@ -135,9 +135,9 @@
         <section class="w-full bg-surface-container-lowest border-t border-outline-variant/40">
           <div class="max-w-[1440px] w-full mx-auto px-margin pt-space-2xl pb-space-lg flex flex-col md:flex-row md:items-end md:justify-between gap-space-md">
             <div>
-              <span class="font-category-eyebrow text-category-eyebrow text-primary font-bold uppercase tracking-widest block mb-space-xs">Lokasi Kami</span>
-              <h2 class="font-headline-lg text-headline-lg text-primary font-bold">Kunjungi Kami</h2>
-              <p class="font-body-md text-body-md text-on-surface-variant mt-space-sm max-w-xl">{{ str_replace(["\r\n", "\n", "\r"], ', ', $siteSettings->office_address ?: 'Graha Mangatur II, Jl. Kapten Maulana Lubis No. 9, Medan, Sumatera Utara') }}.</p>
+              <span class="font-category-eyebrow text-category-eyebrow text-primary font-bold uppercase tracking-widest block mb-space-xs"><x-etext :page="$page" k="kontak.map.eyebrow">Lokasi Kami</x-etext></span>
+              <h2 class="font-headline-lg text-headline-lg text-primary font-bold"><x-etext :page="$page" k="kontak.map.title">Kunjungi Kami</x-etext></h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-space-sm max-w-xl"><x-etext :page="$page" k="kontak.map.address">{{ str_replace(["\r\n", "\n", "\r"], ', ', $siteSettings->office_address ?: 'Graha Mangatur II, Jl. Kapten Maulana Lubis No. 9, Medan, Sumatera Utara') }}.</x-etext></p>
             </div>
             <a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm ring-2 ring-primary-container text-primary-container hover:bg-secondary-container/20 font-label-md text-label-md font-bold uppercase rounded-lg transition-colors w-fit" href="https://maps.app.goo.gl/FrU1kbRVRHXLkge66" target="_blank" rel="noopener noreferrer">
               <span class="material-symbols-outlined text-[18px]">open_in_new</span>

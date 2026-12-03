@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Career;
 use App\Models\Page;
 use App\Models\PageSection;
+use App\Models\PageText;
+use App\Models\Portfolio;
+use App\Models\Service;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -12,6 +16,12 @@ use Illuminate\Validation\Rule;
 class VisualEditorController extends Controller
 {
     private const LAYOUTS = ['default', 'image-left', 'image-right', 'centered', 'grid-2', 'grid-3'];
+
+    private const ELEMENT_FIELDS = [
+        'service' => [Service::class, ['title', 'short_description', 'description']],
+        'career' => [Career::class, ['title', 'description', 'department', 'location', 'employment_type']],
+        'portfolio' => [Portfolio::class, ['title', 'summary', 'description']],
+    ];
 
     public function index(Request $request)
     {
@@ -24,6 +34,32 @@ class VisualEditorController extends Controller
             'settings' => SiteSetting::first() ?? new SiteSetting,
             'previewUrl' => $page && $page->slug !== 'beranda' ? url($page->slug) : url('/'),
         ]);
+    }
+
+    public function saveElement(Request $request)
+    {
+        $data = $request->validate([
+            'target' => ['required', 'string', 'regex:/^(?:(?:service|career|portfolio):\d+:[a-z_]+|text:\d+:[a-z0-9_.-]+)$/'],
+            'value' => ['required', 'string', 'max:5000'],
+        ]);
+
+        if (str_starts_with($data['target'], 'text:')) {
+            [, $pageId, $key] = explode(':', $data['target'], 3);
+            PageText::updateOrCreate(
+                ['page_id' => (int) $pageId, 'key' => $key],
+                ['value' => $data['value']]
+            );
+
+            return response()->json(['saved' => true]);
+        }
+
+        [$model, $id, $field] = explode(':', $data['target']);
+        [$class, $allowed] = self::ELEMENT_FIELDS[$model];
+        abort_unless(in_array($field, $allowed, true), 422);
+
+        $class::findOrFail((int) $id)->update([$field => $data['value']]);
+
+        return response()->json(['saved' => true]);
     }
 
     public function save(Request $request)

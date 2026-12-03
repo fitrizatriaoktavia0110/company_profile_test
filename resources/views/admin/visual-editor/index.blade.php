@@ -108,7 +108,7 @@
                     <button type="button" data-ve-view="desktop" class="rounded-md px-space-md py-space-xs font-label-sm text-label-sm font-bold bg-primary-container text-secondary-container">Desktop</button>
                     <button type="button" data-ve-view="mobile" class="rounded-md px-space-md py-space-xs font-label-sm text-label-sm font-bold text-primary">Mobile</button>
                 </div>
-                <span class="hidden font-body-sm text-body-sm text-on-surface-variant lg:inline">Klik elemen di preview untuk memilih, dobel-klik teks untuk edit.</span>
+                <span class="hidden font-body-sm text-body-sm text-on-surface-variant lg:inline">Klik section untuk memilih. Teks bergaris putus-putus kuning: dobel-klik untuk edit langsung, Enter menyimpan.</span>
                 <button type="button" id="ve-reload" class="font-label-sm text-label-sm font-bold text-primary underline">Muat Ulang Preview</button>
             </div>
             <iframe id="ve-preview" src="{{ $previewUrl }}" title="Live preview" class="block h-[75vh] w-full bg-white transition-all"></iframe>
@@ -231,14 +231,93 @@
             }
 
             function onPreviewDblClick(event) {
+                if (event.target.closest('.ve-editing')) return;
                 var hit = editableTarget(event.target);
-                if (!hit) return;
-                var section = hit.node.closest('[data-section]');
-                if (!section) return;
+                if (hit) {
+                    var section = hit.node.closest('[data-section]');
+                    if (!section) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    selectSection(section.dataset.section, { scrollForm: true });
+                    startInlineEdit(hit.node, section.dataset.section, hit.field);
+                    return;
+                }
+                var node = event.target.closest('[data-e]');
+                if (!node) return;
                 event.preventDefault();
                 event.stopPropagation();
-                selectSection(section.dataset.section, { scrollForm: true });
-                startInlineEdit(hit.node, section.dataset.section, hit.field);
+                startElementEdit(node);
+            }
+
+            function toast(message) {
+                var el = document.getElementById('ve-toast');
+                if (!el) {
+                    el = document.createElement('div');
+                    el.id = 've-toast';
+                    el.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#2c3364;color:#fff;padding:10px 16px;border-radius:8px;font:600 13px/1.4 sans-serif;z-index:9999;opacity:0;transition:opacity .2s';
+                    document.body.appendChild(el);
+                }
+                el.textContent = message;
+                el.style.opacity = '1';
+                clearTimeout(el._timer);
+                el._timer = setTimeout(function () { el.style.opacity = '0'; }, 2000);
+            }
+
+            function saveElement(target, value) {
+                var token = form.querySelector('input[name="_token"]');
+                return fetch('{{ route('admin.visual-editor.element') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': token ? token.value : ''
+                    },
+                    body: JSON.stringify({ target: target, value: value })
+                }).then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                });
+            }
+
+            function startElementEdit(node) {
+                if (node.isContentEditable) return;
+                var original = node.textContent;
+                node.contentEditable = 'true';
+                node.classList.add('ve-editing');
+                node.focus();
+                var range = doc.createRange();
+                range.selectNodeContents(node);
+                var sel = doc.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+
+                function onKey(event) {
+                    if (event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        node.blur();
+                    } else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        node.textContent = original;
+                        node.blur();
+                    }
+                }
+                function onBlur() {
+                    node.removeEventListener('keydown', onKey);
+                    node.removeEventListener('blur', onBlur);
+                    node.contentEditable = 'false';
+                    node.classList.remove('ve-editing');
+                    var value = node.textContent.trim();
+                    if (value === '' || value === original.trim()) {
+                        node.textContent = value === '' ? original : value;
+                        return;
+                    }
+                    node.textContent = value;
+                    saveElement(node.dataset.e, value)
+                        .then(function () { toast('Tersimpan'); })
+                        .catch(function () { node.textContent = original; toast('Gagal menyimpan'); });
+                }
+
+                node.addEventListener('keydown', onKey);
+                node.addEventListener('blur', onBlur);
             }
 
             function initEditMode() {
@@ -251,7 +330,9 @@
                     '[data-section]:hover::after{content:attr(data-section);position:absolute;top:0;left:0;transform:translateY(-100%);background:#2c3364;color:#fff;font:600 11px/18px sans-serif;padding:0 8px;border-radius:4px 4px 0 0;letter-spacing:.04em;text-transform:uppercase;pointer-events:none;z-index:60;}',
                     '[data-section].ve-selected{outline:3px solid #2c3364;outline-offset:-3px;}',
                     '[data-section] [data-section-title]:hover,[data-section] [data-section-subtitle]:hover,[data-section] [data-section-button]:hover{outline:2px dashed #c9a100;outline-offset:-2px;cursor:text;}',
-                    '[data-section] .ve-editing{outline:2px solid #efd071 !important;outline-offset:-2px;cursor:text;background:rgba(239,208,113,.12);}'
+                    '[data-section] .ve-editing{outline:2px solid #efd071 !important;outline-offset:-2px;cursor:text;background:rgba(239,208,113,.12);}',
+                    '[data-e]:hover{outline:2px dashed #c9a100;outline-offset:-2px;cursor:text;}',
+                    '[data-e].ve-editing{outline:2px solid #efd071 !important;outline-offset:-2px;cursor:text;background:rgba(239,208,113,.12);}'
                 ].join('');
                 doc.head.appendChild(style);
                 doc.addEventListener('click', onPreviewClick, true);

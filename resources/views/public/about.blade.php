@@ -44,31 +44,31 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
               <!-- Kolom Kiri -->
               <div class="lg:col-span-5 flex flex-col pr-0 lg:pr-space-xl">
-                <span class="font-category-eyebrow text-category-eyebrow uppercase text-secondary font-extrabold tracking-widest mb-space-xs"> PROFIL PERUSAHAAN </span>
-                <h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight mb-space-sm">Profil Perusahaan</h2>
-                <p class="font-headline-sm text-headline-sm text-on-surface-variant font-semibold mb-space-lg">Sejak 20 Maret 2010 di Medan</p>
+                <span class="font-category-eyebrow text-category-eyebrow uppercase text-secondary font-extrabold tracking-widest mb-space-xs"><x-etext :page="$page" k="about.eyebrow">PROFIL PERUSAHAAN</x-etext></span>
+                <h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight mb-space-sm"><x-etext :page="$page" k="about.heading">Profil Perusahaan</x-etext></h2>
+                <p class="font-headline-sm text-headline-sm text-on-surface-variant font-semibold mb-space-lg"><x-etext :page="$page" k="about.subheading">Sejak 20 Maret 2010 di Medan</x-etext></p>
                 <div class="p-space-lg bg-surface-container-low rounded-xl">
-                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-extrabold block mb-space-xs">Jangkauan Layanan Nasional</span>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant">Medan • Jakarta • Bandung • Yogyakarta • Kalimantan • Purbalingga • Jepara</p>
+                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-extrabold block mb-space-xs"><x-etext :page="$page" k="about.coverage_title">Jangkauan Layanan Nasional</x-etext></span>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant"><x-etext :page="$page" k="about.coverage_list">Medan • Jakarta • Bandung • Yogyakarta • Kalimantan • Purbalingga • Jepara</x-etext></p>
                 </div>
               </div>
               <!-- Kolom Kanan (Teks Otentik Brosur) -->
               <div class="lg:col-span-7 flex flex-col gap-space-md">
-                <p class="font-body-lg text-body-lg text-on-surface leading-relaxed">Awal support di beberapa perusahaan yang bergerak di bidang perkebunan di wilayah Sumatera, karena kebutuhan semakin meningkat menjadi tantangan untuk PT. Durio Indigo memenuhi kebutuhan tersebut.</p>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Dengan diresmikan PT. Durio Indigo pada tanggal 20 Maret 2010 di Medan, maka perusahaan ini semakin berkembang dengan meluncurkan berbagai produk aplikasi / program yang dikemas untuk berbagai kebutuhan industri, korporate, pendidikan, retail, edukasi dan pemerintahan.</p>
-                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Sekarang, PT. Durio Indigo meningkatkan layanannya di berbagai kota di Indonesia antara lain Jakarta, Bandung, Kalimantan, Yogyakarta, Purbalingga, Jepara, dan Medan karena kepercayaan pelanggan adalah kebanggaan kami.</p>
+                <p class="font-body-lg text-body-lg text-on-surface leading-relaxed"><x-etext :page="$page" k="about.p1">Awal support di beberapa perusahaan yang bergerak di bidang perkebunan di wilayah Sumatera, karena kebutuhan semakin meningkat menjadi tantangan untuk PT. Durio Indigo memenuhi kebutuhan tersebut.</x-etext></p>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed"><x-etext :page="$page" k="about.p2">Dengan diresmikan PT. Durio Indigo pada tanggal 20 Maret 2010 di Medan, maka perusahaan ini semakin berkembang dengan meluncurkan berbagai produk aplikasi / program yang dikemas untuk berbagai kebutuhan industri, korporate, pendidikan, retail, edukasi dan pemerintahan.</x-etext></p>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed"><x-etext :page="$page" k="about.p3">Sekarang, PT. Durio Indigo meningkatkan layanannya di berbagai kota di Indonesia antara lain Jakarta, Bandung, Kalimantan, Yogyakarta, Purbalingga, Jepara, dan Medan karena kepercayaan pelanggan adalah kebanggaan kami.</x-etext></p>
                 <!-- Deretan Tag Outline Bersih -->
                 <div class="pt-space-md flex flex-wrap gap-space-xs">
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">ERP</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">Web App</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">Mobile App</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">Android</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">iPhone</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">MySQL</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">PostgreSQL</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">Oracle</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">UI/UX</span>
-                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs">Laravel</span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.erp">ERP</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.webapp">Web App</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.mobileapp">Mobile App</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.android">Android</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.iphone">iPhone</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.mysql">MySQL</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.postgresql">PostgreSQL</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.oracle">Oracle</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.uiux">UI/UX</x-etext></span>
+                  <span class="px-space-md py-space-xs bg-surface-container text-primary font-label-md text-label-md rounded-xs"><x-etext :page="$page" k="about.tag.laravel">Laravel</x-etext></span>
                 </div>
               </div>
             </div>
